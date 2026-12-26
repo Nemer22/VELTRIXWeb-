@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nemer22.github.io/VELTRIXWeb-/site/sitemap.xml
