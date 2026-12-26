@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070510">
+<title>TON and Telegram — VELTRIX</title>
+<meta name="description" content="TON and Telegram — VELTRIX">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070510;color:#f4f2ff;font-family:Inter,Arial,sans-serif}header{border-bottom:1px solid #2a2350;padding:16px 5%}header a{color:#38bdf8;font-weight:900;letter-spacing:3px;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto;padding:36px 0 60px}.back{color:#38bdf8;font-size:12px;font-weight:800;text-decoration:none}.eyebrow{color:#38bdf8;font-size:10px;letter-spacing:3px;font-weight:900;margin-top:22px}h1{font-size:38px;margin:8px 0}.desc{color:#a7a3c7;max-width:640px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}.card{border:1px solid rgba(139,92,246,.35);background:#0d0a1f;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}.txt{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7}.meta{color:#a7a3c7;font-size:10px}.open{color:#38bdf8;font-weight:800;font-size:12px;margin-top:auto;text-decoration:none}footer{border-top:1px solid #2a2350;padding:22px 5%;color:#a7a3c7;font-size:12px}.lang{background:#14102b;color:#38bdf8;border:1px solid #2a2350;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;float:right}[dir="rtl"] .lang{float:left}.empty{color:#a7a3c7;margin-top:20px}
+</style>
+</head>
+<body>
+<header><button class="lang" id="langBtn">عربي</button><a href="index.html">VELTRIX</a></header>
+<main class="wrap">
+<a class="back" href="index.html" data-en="← Back to home" data-ar="← العودة للرئيسية">← Back to home</a>
+<div class="eyebrow" data-en="VELTRIX COVERAGE" data-ar="تغطية VELTRIX">VELTRIX COVERAGE</div>
+<h1 data-en="TON and Telegram" data-ar="TON وتيليجرام">TON and Telegram</h1>
+<p class="desc" data-en="TON and Telegram ecosystem updates from the official channel." data-ar="تحديثات منظومة TON وتيليجرام من القناة الرسمية.">TON and Telegram ecosystem updates from the official channel.</p>
+<div id="grid" class="grid"></div>
+<p id="empty" class="empty"></p>
+</main>
+<footer>© 2026 VELTRIX · <a style="color:#38bdf8" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener">Telegram ↗</a></footer>
+<script>
+var KW=["ton","telegram","jetton","wallet","tonkeeper","\u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645","\u0645\u062d\u0641\u0638\u0629"];
+var grid=document.getElementById('grid');
+function curLang(){return document.documentElement.lang==='ar'?'ar':'en';}
+function txt(en,ar){return curLang()==='ar'?ar:en;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isMatch(p){var b=((p.text||'')+' '+(p.caption||'')).toLowerCase();for(var i=0;i<KW.length;i++){if(b.indexOf(String(KW[i]).toLowerCase())>=0){return true;}}return false;}
+function render(j){var posts=((j&&j.posts)||[]).slice().reverse().filter(isMatch);if(!posts.length){document.getElementById('empty').textContent=txt('No posts in this section yet. New channel posts will appear here automatically.','لا توجد منشورات في هذا القسم بعد. ستظهر منشورات القناة الجديدة هنا تلقائيا.');grid.innerHTML='';return;}document.getElementById('empty').textContent='';grid.innerHTML=posts.slice(0,18).map(function(p){var body=p.text||p.caption||'';var d='';try{if(p.date){d=new Date(p.date*1000).toLocaleString(curLang()==='ar'?'ar-DZ':'en-US');}}catch(e){}return '<article class="card"><div class="txt">'+esc(body)+'</div><div class="meta">'+esc(d)+'</div><a class="open" href="'+esc(p.link||'https://t.me/VELTRIXDM')+'" target="_blank" rel="noopener">'+txt('Open on Telegram','افتح في تيليجرام')+' ↗</a></article>';}).join('');}
+function loadPosts(){fetch('posts.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok){throw new Error('bad');}return r.json();}).then(render).catch(function(){document.getElementById('empty').textContent=txt('Posts are not available yet.','المنشورات غير متاحة بعد.');});}
+loadPosts();setInterval(loadPosts,60000);
+var langBtn=document.getElementById('langBtn');
+function switchLang(){var l=curLang()==='en'?'ar':'en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(function(el){el.innerHTML=el.dataset[l];});langBtn.textContent=l==='en'?'عربي':'English';try{localStorage.setItem('veltrix_lang',l);}catch(e){}loadPosts();}
+langBtn.addEventListener('click',switchLang);
+try{var saved=localStorage.getItem('veltrix_lang');if(saved==='ar'){switchLang();}else if(saved==='en'||(!saved&&(navigator.language||'').indexOf('ar')===0)){if((navigator.language||'').indexOf('ar')===0&&!saved){switchLang();}}}catch(e){}
+</script>
+</body>
+</html>
