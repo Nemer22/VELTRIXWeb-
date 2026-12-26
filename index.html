@@ -64,8 +64,18 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
 .vel-btn:hover{background:var(--gold);color:#111}
 .vel-open{color:var(--gold);font-weight:800;font-size:11px}
 .vel-embed{border-radius:10px;overflow:hidden}
+
+/* VELTRIX_V2_SECTIONS_CSS */
+.vel-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:18px}
+.vel-stat{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px 14px;text-align:center}
+.vel-stat b{display:block;font-size:24px;color:var(--gold);word-break:break-word;margin-bottom:6px}
+.vel-stat span{font-size:11px;color:var(--muted)}
+.vel-skel{border-radius:14px;min-height:150px;background:linear-gradient(100deg,var(--surface) 40%,var(--surface2) 50%,var(--surface) 60%);background-size:200% 100%;animation:velPulse 1.4s infinite}
+@keyframes velPulse{to{background-position:-200% 0}}
+.vel-toast{position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;background:var(--surface2);border:1px solid var(--gold);color:var(--white);border-radius:10px;padding:12px 16px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:82vw}
+.vel-toast.show{opacity:1}
 </style>
-<!-- VELTRIX_SEO_V2 --><link rel="canonical" href="https://nemer22.github.io/VELTRIXWeb-/site"><meta property="og:type" content="website"><meta property="og:site_name" content="VELTRIX"><meta property="og:title" content="VELTRIX - Crypto Intelligence"><meta property="og:description" content="VELTRIX - Independent coverage of crypto, TON, Telegram projects, airdrops and token listings."><meta property="og:url" content="https://nemer22.github.io/VELTRIXWeb-/site"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow"></head>
+<!-- VELTRIX_SEO_V2 --><link rel="canonical" href="https://nemer22.github.io/VELTRIXWeb-/"><meta property="og:type" content="website"><meta property="og:site_name" content="VELTRIX"><meta property="og:title" content="VELTRIX - Crypto Intelligence"><meta property="og:description" content="VELTRIX - Independent coverage of crypto, TON, Telegram projects, airdrops and token listings."><meta property="og:url" content="https://nemer22.github.io/VELTRIXWeb-/"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow"></head>
 <body>
 <div class="topline"></div>
 <header><div class="container nav">
@@ -74,7 +84,7 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
     <a href="#top" data-en="Home" data-ar="الرئيسية">Home</a>
     <a href="#coverage" data-en="Coverage" data-ar="الأقسام">Coverage</a>
     <a href="#latest" data-en="Latest" data-ar="الأحدث">Latest</a>
-    <a href="#telegram" data-en="Telegram" data-ar="تيليجرام">Telegram</a>
+    <a href="#about" data-en="About" data-ar="حول المنصة">About</a><a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a><a href="#telegram" data-en="Telegram" data-ar="تيليجرام">Telegram</a>
     <a href="#market" data-en="Market" data-ar="السوق">Market</a>
     <a href="#community" data-en="Community" data-ar="مجتمعنا">Community</a>
   </nav>
@@ -114,6 +124,43 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
   <p class="section-desc" style="margin-top:10px" data-en="Search is a visual starter for the upcoming article archive. Add published articles to make results searchable." data-ar="البحث حالياً واجهة تمهيدية لأرشيف المقالات. أضف المقالات المنشورة لتفعيل نتائج البحث.">Search is a visual starter for the upcoming article archive. Add published articles to make results searchable.</p>
 <div id="velPosts" class="vel-grid"></div><p id="velPostsStatus" class="section-desc" style="margin-top:12px"></p></section>
 
+
+
+<!-- VELTRIX_V2_SECTIONS -->
+<section class="container section" id="stats">
+  <div class="section-head"><div><div class="eyebrow" data-en="PLATFORM STATISTICS" data-ar="إحصائيات المنصة">PLATFORM STATISTICS</div><h2 class="section-title" data-en="VELTRIX at a glance" data-ar="VELTRIX في أرقام">VELTRIX at a glance</h2><p class="section-desc" data-en="Live counts from the connected Telegram channel." data-ar="أرقام مباشرة من قناة تيليجرام المتصلة.">Live counts from the connected Telegram channel.</p></div></div>
+  <div class="vel-stats">
+    <div class="vel-stat"><b id="velStatPosts">—</b><span data-en="Posts synced" data-ar="منشورات متزامنة">Posts synced</span></div>
+    <div class="vel-stat"><b id="velStatMedia">—</b><span data-en="Media posts" data-ar="منشورات وسائط">Media posts</span></div>
+    <div class="vel-stat"><b id="velStatUpdated">—</b><span data-en="Last sync" data-ar="آخر مزامنة">Last sync</span></div>
+    <div class="vel-stat"><b>@VELTRIXDM</b><span data-en="Official channel" data-ar="القناة الرسمية">Official channel</span></div>
+  </div>
+</section>
+<section class="container section" id="channels">
+  <div class="section-head"><div><div class="eyebrow" data-en="FEATURED ON TELEGRAM" data-ar="مميز على تيليجرام">FEATURED ON TELEGRAM</div><h2 class="section-title" data-en="Featured channels" data-ar="القنوات المميزة">Featured channels</h2><p class="section-desc" data-en="The official VELTRIX presence on Telegram." data-ar="حضور VELTRIX الرسمي على تيليجرام.">The official VELTRIX presence on Telegram.</p></div></div>
+  <div class="feature-grid">
+    <article class="feature"><span class="tag" data-en="FEATURED CHANNEL" data-ar="قناة مميزة">FEATURED CHANNEL</span><h3>VELTRIX — @VELTRIXDM</h3><p data-en="Crypto headlines, TON and Telegram project updates, airdrops and listings — published on the official channel and synced here automatically." data-ar="أخبار الكريبتو وتحديثات مشاريع TON وتيليجرام والإيردروبات والإدراجات — تُنشر في القناة الرسمية وتُزامَن هنا تلقائياً.">Crypto headlines, TON and Telegram project updates, airdrops and listings — published on the official channel and synced here automatically.</p><div><a class="btn" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="JOIN CHANNEL ↗" data-ar="انضم إلى القناة ↗">JOIN CHANNEL ↗</a></div></article>
+    <article class="feature secondary"><span class="tag" data-en="OFFICIAL BOT" data-ar="البوت الرسمي">OFFICIAL BOT</span><h3>@VELTRIXWebBOT</h3><p data-en="The bridge bot that keeps this site updated with every new channel post." data-ar="بوت الجسر الذي يُبقي هذا الموقع محدّثاً مع كل منشور جديد في القناة.">The bridge bot that keeps this site updated with every new channel post.</p><div><a class="btn ghost" href="https://t.me/VELTRIXWebBOT" target="_blank" rel="noopener" data-en="OPEN BOT ↗" data-ar="افتح البوت ↗">OPEN BOT ↗</a></div></article>
+  </div>
+</section>
+<section class="container section" id="about">
+  <div class="section-head"><div><div class="eyebrow" data-en="ABOUT VELTRIX" data-ar="حول VELTRIX">ABOUT VELTRIX</div><h2 class="section-title" data-en="What VELTRIX is" data-ar="ما هي VELTRIX">What VELTRIX is</h2></div></div>
+  <div class="feature-grid">
+    <article class="feature"><h3 data-en="One desk for crypto signals" data-ar="مكتب واحد لإشارات الكريبتو">One desk for crypto signals</h3><p data-en="VELTRIX is an independent coverage desk for crypto, TON and Telegram projects, airdrops and token listings. Channel posts are synced to this site automatically, so the website always mirrors the latest published updates." data-ar="VELTRIX مكتب تغطية مستقل للكريبتو ومشاريع TON وتيليجرام والإيردروبات وإدراجات العملات. تُزامَن منشورات القناة إلى هذا الموقع تلقائياً، ليعكس الموقع دائماً آخر التحديثات المنشورة.">VELTRIX is an independent coverage desk for crypto, TON and Telegram projects, airdrops and token listings. Channel posts are synced to this site automatically, so the website always mirrors the latest published updates.</p></article>
+    <article class="feature secondary"><h3 data-en="Information, not advice" data-ar="معلومات، لا نصيحة مالية">Information, not advice</h3><p data-en="Content is published for information and education only. Always verify links, token details and project announcements through official sources before acting." data-ar="يُنشر المحتوى لأغراض المعلومات والتثقيف فقط. تحقق دائماً من الروابط وتفاصيل العملات وإعلانات المشاريع عبر المصادر الرسمية قبل أي تصرف.">Content is published for information and education only. Always verify links, token details and project announcements through official sources before acting.</p></article>
+  </div>
+</section>
+<section class="container section" id="contact">
+  <div class="section-head"><div><div class="eyebrow" data-en="CONTACT" data-ar="تواصل معنا">CONTACT</div><h2 class="section-title" data-en="Contact VELTRIX" data-ar="تواصل مع VELTRIX">Contact VELTRIX</h2><p class="section-desc" data-en="Reach the official channel or the bridge bot on Telegram." data-ar="تواصل عبر القناة الرسمية أو بوت الجسر على تيليجرام.">Reach the official channel or the bridge bot on Telegram.</p></div></div>
+  <div class="social-grid">
+    <a class="social-card" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener"><span class="social-icon">➤</span><span><b>Telegram</b><small>@VELTRIXDM</small></span><span class="social-arrow">↗</span></a>
+    <a class="social-card" href="https://t.me/VELTRIXWebBOT" target="_blank" rel="noopener"><span class="social-icon">⬢</span><span><b>VELTRIX Bot</b><small>@VELTRIXWebBOT</small></span><span class="social-arrow">↗</span></a>
+  </div>
+</section>
+<section class="container section" id="privacy">
+  <div class="section-head"><div><div class="eyebrow" data-en="PRIVACY AND TERMS" data-ar="الخصوصية والشروط">PRIVACY AND TERMS</div><h2 class="section-title" data-en="Privacy policy and terms of use" data-ar="سياسة الخصوصية وشروط الاستخدام">Privacy policy and terms of use</h2></div></div>
+  <p class="section-desc" data-en="This site displays public posts from the official VELTRIX Telegram channel. Your language preference is stored only in your own browser (localStorage). The site never asks for your Telegram password, bot token or wallet keys, and external links such as Telegram are governed by their own terms." data-ar="يعرض هذا الموقع المنشورات العامة من قناة VELTRIX الرسمية على تيليجرام. تُحفظ تفضيلات لغتك في متصفحك فقط (localStorage). لا يطلب الموقع أبداً كلمة مرور تيليجرام أو توكن البوت أو مفاتيح المحفظة، والروابط الخارجية مثل تيليجرام تخضع لشروطها الخاصة.">This site displays public posts from the official VELTRIX Telegram channel. Your language preference is stored only in your own browser (localStorage). The site never asks for your Telegram password, bot token or wallet keys, and external links such as Telegram are governed by their own terms.</p>
+</section>
 
 <section class="container section" id="market">
   <div class="section-head"><div><div class="eyebrow" data-en="LIVE MARKET DATA" data-ar="بيانات السوق المباشرة">LIVE MARKET DATA</div><h2 class="section-title" data-en="Crypto market" data-ar="سوق العملات الرقمية">Crypto market</h2><p class="section-desc" data-en="Live prices and 24-hour performance for leading digital assets." data-ar="أسعار العملات الرقمية وأداء آخر 24 ساعة.">Live prices and 24-hour performance for leading digital assets.</p></div><span class="text-link">USD</span></div>
@@ -193,4 +240,27 @@ try{new MutationObserver(function(){render(true);}).observe(document.documentEle
 })();
 </script>
 <script>/*VELTRIX_LANGSTORE*/(function(){try{var s=localStorage.getItem('veltrix_lang');if(s==='ar'){var b=document.getElementById('langBtn');if(b){b.click();}}var b2=document.getElementById('langBtn');if(b2){b2.addEventListener('click',function(){try{localStorage.setItem('veltrix_lang',document.documentElement.lang);}catch(e){}});}}catch(e){}})();</script>
+<div id="velToast" class="vel-toast" role="status" aria-live="polite"></div><script>
+/* VELTRIX_V2_SECTIONS_JS */
+(function(){
+function curLang(){return document.documentElement.lang==='ar'?'ar':'en';}
+function txt(en,ar){return curLang()==='ar'?ar:en;}
+function showToast(msg){var t=document.getElementById('velToast');if(!t){return;}t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2800);}
+var grid0=document.getElementById('velPosts');
+if(grid0&&!grid0.children.length){grid0.innerHTML='<div class="vel-skel"></div><div class="vel-skel"></div><div class="vel-skel"></div>';}
+function loadStats(){
+fetch('posts.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok){throw new Error('bad');}return r.json();}).then(function(j){
+var posts=(j&&j.posts)||[];
+var el1=document.getElementById('velStatPosts');if(el1){el1.textContent=posts.length;}
+var media=0;posts.forEach(function(p){if(p.type==='photo'||p.type==='video'||p.type==='document'){media++;}});
+var el3=document.getElementById('velStatMedia');if(el3){el3.textContent=media;}
+var el2=document.getElementById('velStatUpdated');if(el2){el2.textContent=j&&j.updated_at?new Date(j.updated_at*1000).toLocaleString(curLang()==='ar'?'ar-DZ':'en-US',{dateStyle:'medium',timeStyle:'short'}):'—';}
+}).catch(function(){var g=document.getElementById('velPosts');if(g){g.querySelectorAll('.vel-skel').forEach(function(x){x.remove();});}});
+}
+loadStats();
+var searchInput=document.getElementById('searchInput');
+if(searchInput){searchInput.addEventListener('input',function(){var q=searchInput.value.trim().toLowerCase();var visible=0;document.querySelectorAll('.vel-card').forEach(function(card){var show=!q||card.textContent.toLowerCase().includes(q);card.style.display=show?'':'none';if(show){visible++;}});if(q&&visible===0){showToast(txt('No posts match your search.','لا توجد منشورات تطابق بحثك.'));}});}
+try{new MutationObserver(function(){loadStats();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});}catch(e){}
+})();
+</script>
 </body></html>
