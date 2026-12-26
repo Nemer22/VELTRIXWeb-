@@ -53,6 +53,17 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
 [dir=rtl] body{font-family:Tahoma,Arial,sans-serif}[dir=rtl] .nav,[dir=rtl] .section-head,[dir=rtl] .footer-row{direction:rtl}[dir=rtl] .hero{direction:rtl}[dir=rtl] .hero-art .art-caption{direction:ltr}[dir=rtl] .feature:before{right:auto;left:8%}
 @media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:11px}.brand{min-width:auto}.hero{gap:22px}.category-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.nav{height:66px}.navlinks{display:none}.mobile-menu{display:block}.join{display:none}.hero{grid-template-columns:1fr;padding:52px 0 30px}.hero-art{min-height:240px;grid-row:1}.hero-copy{font-size:14px}.feature-grid,.content-grid{grid-template-columns:1fr}.feature{min-height:250px}.section{padding:28px 0}.section-title{font-size:22px}.section-head{align-items:start}.news-card{grid-template-columns:82px 1fr}.news-thumb{min-height:88px}.footer-row{align-items:start;flex-direction:column}.category-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* VELTRIX_POSTS_BRIDGE_CSS */
+.vel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+.vel-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.vel-text{font-size:13px;color:#dbe2ea;white-space:pre-wrap;word-break:break-word}
+.vel-meta{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.vel-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.vel-btn{border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:800}
+.vel-btn:hover{background:var(--gold);color:#111}
+.vel-open{color:var(--gold);font-weight:800;font-size:11px}
+.vel-embed{border-radius:10px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -101,7 +112,7 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
   </div>
   <div class="searchbar"><input id="searchInput" type="search" placeholder="Search VELTRIX topics…" data-en-placeholder="Search VELTRIX topics…" data-ar-placeholder="ابحث في مواضيع VELTRIX…"><button class="lang" onclick="document.getElementById('searchInput').focus()" data-en="SEARCH" data-ar="بحث">SEARCH</button></div>
   <p class="section-desc" style="margin-top:10px" data-en="Search is a visual starter for the upcoming article archive. Add published articles to make results searchable." data-ar="البحث حالياً واجهة تمهيدية لأرشيف المقالات. أضف المقالات المنشورة لتفعيل نتائج البحث.">Search is a visual starter for the upcoming article archive. Add published articles to make results searchable.</p>
-</section>
+<div id="velPosts" class="vel-grid"></div><p id="velPostsStatus" class="section-desc" style="margin-top:12px"></p></section>
 
 
 <section class="container section" id="market">
@@ -141,5 +152,44 @@ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',ma
 const compact=n=>new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(n);
 async function loadMarket(){marketStatus.textContent=lang==='ar'?'جارٍ تحديث بيانات السوق…':'Updating market data…';try{const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false';const response=await fetch(url,{headers:{accept:'application/json'}});if(!response.ok)throw new Error('Market API unavailable');const coins=await response.json();marketRows.innerHTML=coins.map((c,i)=>`<tr><td>${i+1}</td><td><span class="coin-name"><img class="coin-logo" src="${c.image}" alt="" loading="lazy"><span>${c.name}<small style="display:block;color:#8f9aa8;font-weight:500">${c.symbol.toUpperCase()}</small></span></span></td><td>${money(c.current_price)}</td><td class="${c.price_change_percentage_24h>=0?'positive':'negative'}">${c.price_change_percentage_24h==null?'—':(c.price_change_percentage_24h>0?'+':'')+c.price_change_percentage_24h.toFixed(2)+'%'}</td><td>${money(c.market_cap).replace(/\.00$/,'')}</td></tr>`).join('');marketStatus.textContent=(lang==='ar'?'آخر تحديث: ':'Last updated: ')+new Date().toLocaleTimeString(lang==='ar'?'ar-DZ':'en-US')}catch(e){marketRows.innerHTML=`<tr><td colspan="5" style="text-align:center;color:#e58d8d;padding:24px">${lang==='ar'?'تعذر تحميل الأسعار حالياً. حاول التحديث لاحقاً.':'Live prices are temporarily unavailable. Please try again later.'}</td></tr>`;marketStatus.textContent=lang==='ar'?'مصدر الأسعار غير متاح مؤقتاً':'Market data temporarily unavailable'}}
 document.getElementById('refreshMarket').addEventListener('click',loadMarket);loadMarket();setInterval(loadMarket,60000);
+</script>
+<script>
+/* VELTRIX_POSTS_BRIDGE_JS */
+(function(){
+var grid=document.getElementById('velPosts');
+if(!grid){return;}
+var statusEl=document.getElementById('velPostsStatus');
+var DATA={posts:[]};
+var CHANNEL='VELTRIXDM';
+var lastSig='';
+function curLang(){return document.documentElement.lang==='ar'?'ar':'en';}
+function txt(en,ar){return curLang()==='ar'?ar:en;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtDate(ts){try{if(!ts)return '';var d=new Date(ts*1000);return d.toLocaleString(curLang()==='ar'?'ar-DZ':'en-US',{dateStyle:'medium',timeStyle:'short'});}catch(e){return '';}}
+function typeLabel(t){if(t==='photo')return txt('PHOTO','صورة');if(t==='video')return txt('VIDEO','فيديو');if(t==='document')return txt('FILE','ملف');return txt('TEXT','نص');}
+function render(force){
+var posts=(DATA.posts||[]).slice().reverse();
+var sig=posts.map(function(p){return p.message_id;}).join(',');
+if(!force&&sig===lastSig){return;}
+lastSig=sig;
+if(!posts.length){grid.innerHTML='';if(statusEl){statusEl.textContent=txt('New channel posts will appear here automatically.','ستظهر منشورات القناة الجديدة هنا تلقائيا.');}return;}
+if(statusEl){statusEl.textContent='';}
+grid.innerHTML=posts.slice(0,18).map(function(p,idx){
+var body=p.text||p.caption||'';
+var btns='';
+try{(p.buttons||[]).forEach(function(row){(row||[]).forEach(function(b){if(b&&b.url){btns+='<a class="vel-btn" href="'+esc(b.url)+'" target="_blank" rel="noopener">'+esc(b.text||b.url)+' ↗</a>';}});});}catch(e){}
+var embed='';
+if((p.type==='photo'||p.type==='video')&&idx<6){embed='<div class="vel-embed" data-mid="'+esc(p.message_id)+'"></div>';}
+return '<article class="vel-card"><span class="tag">'+esc(typeLabel(p.type))+'</span><div class="vel-text">'+esc(body)+'</div>'+embed+'<div class="vel-meta">'+esc(fmtDate(p.date))+'</div><div class="vel-btns">'+btns+'<a class="vel-open" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+txt('Open on Telegram','افتح في تيليجرام')+' ↗</a></div></article>';
+}).join('');
+try{grid.querySelectorAll('.vel-embed').forEach(function(box){var mid=box.getAttribute('data-mid');if(!mid){return;}var s=document.createElement('script');s.async=true;s.src='https://telegram.org/js/telegram-widget.js?22';s.setAttribute('data-telegram-post',CHANNEL+'/'+mid);s.setAttribute('data-width','100%');box.appendChild(s);});}catch(e){}
+}
+function loadPosts(){
+fetch('posts.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok){throw new Error('bad');}return r.json();}).then(function(j){DATA=j||{posts:[]};if(j&&j.channel){CHANNEL=String(j.channel).replace('@','');}render(true);}).catch(function(){if(statusEl){statusEl.textContent=txt('Channel posts are not available yet.','منشورات القناة غير متاحة بعد.');}});
+}
+loadPosts();
+setInterval(loadPosts,60000);
+try{new MutationObserver(function(){render(true);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});}catch(e){}
+})();
 </script>
 </body></html>
