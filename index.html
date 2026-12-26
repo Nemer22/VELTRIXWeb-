@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0e">
+<meta name="description" content="VELTRIX — Independent coverage of crypto, TON, Telegram projects, airdrops and token listings.">
+<title>VELTRIX — Crypto Intelligence</title>
+<style>
+:root{--bg:#080a0e;--surface:#10151d;--surface2:#151c26;--line:#28313d;--gold:#d8b45a;--gold2:#f0d58a;--white:#f5f6f8;--muted:#9ba6b5;--green:#83c9a2;--red:#e58d8d;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(var(--max),92%);margin:auto}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+header{position:sticky;top:0;z-index:20;background:#080a0eed;border-bottom:1px solid #252c36;backdrop-filter:blur(16px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;min-width:190px}.brandmark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:900;transform:rotate(45deg);border-radius:9px}.brandmark span{transform:rotate(-45deg);font-size:19px}.brandname{font-size:22px;font-weight:900;letter-spacing:3px}.brandname small{display:block;font-size:8px;letter-spacing:4px;color:var(--muted);font-weight:600;margin-top:-3px}
+.navlinks{display:flex;align-items:center;gap:24px}.navlinks a{font-size:13px;color:#c2c9d2;transition:.2s}.navlinks a:hover,.navlinks a.active{color:var(--gold)}
+.navright{display:flex;gap:10px;align-items:center}.lang{border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:8px;padding:9px 12px;cursor:pointer;font-weight:700}.join{background:var(--gold);color:#111;border:0;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.mobile-menu{display:none;background:transparent;border:1px solid var(--line);color:white;border-radius:8px;padding:8px}
+.ticker{border-bottom:1px solid var(--line);background:#0d1118;overflow:hidden}.ticker-inner{display:flex;align-items:center;gap:24px;min-height:38px;white-space:nowrap;font-size:11px;color:var(--muted)}.ticker-label{color:#111;background:var(--gold);padding:5px 10px;font-weight:900;letter-spacing:1px}.ticker-track{display:flex;gap:34px;align-items:center}.ticker-track span:before{content:"◆";font-size:7px;color:var(--gold);margin-inline-end:9px}
+.hero{padding:70px 0 46px;display:grid;grid-template-columns:1.12fr .88fr;gap:45px;align-items:center;min-height:430px}
+.kicker{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:10px}.kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
+h1{font-size:clamp(43px,6.4vw,76px);line-height:.99;letter-spacing:-2px;margin:20px 0 18px;font-weight:900}h1 em{font-style:normal;color:var(--gold)}
+.hero-copy{font-size:16px;color:var(--muted);max-width:570px;margin:0 0 26px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid var(--gold);background:var(--gold);color:#101010}.btn.ghost{background:transparent;color:var(--white);border-color:#3a4553}.btn:hover,.join:hover{filter:brightness(1.1)}
+.hero-art{position:relative;min-height:300px;border:1px solid #313b49;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#47391c 0,#1d1b18 20%,#111721 57%,#0d1118 100%);display:grid;place-items:center}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #d8b45a35;border-radius:50%;width:270px;height:270px;transform:rotate(-24deg)}.hero-art:after{width:350px;height:350px;transform:rotate(35deg)}
+.orbit{position:absolute;width:420px;height:150px;border:1px solid #d8b45a66;border-radius:50%;transform:rotate(-33deg)}
+.core{position:relative;z-index:2;width:142px;height:142px;border:1px solid var(--gold);border-radius:30px;transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 65px #d8b45a2b,inset 0 0 35px #d8b45a18}
+.core b{transform:rotate(-45deg);font-size:52px;color:var(--gold);text-shadow:0 0 28px #d8b45a75}
+.art-caption{position:absolute;z-index:3;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;color:#b6bdc8;font-size:9px;letter-spacing:2px}
+.section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.eyebrow{font-size:9px;color:var(--gold);letter-spacing:2.5px;font-weight:900}.section-title{font-size:26px;margin:5px 0 0;letter-spacing:-.5px}.section-desc{font-size:12px;color:var(--muted);margin:5px 0 0}
+.text-link{font-size:11px;color:var(--gold);font-weight:800}
+.feature-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.feature{min-height:290px;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(130deg,#1b2633,#111720 65%,#171a1e);padding:25px;display:flex;flex-direction:column;justify-content:end}
+.feature:before{content:"V";position:absolute;right:8%;top:-45px;font-size:260px;line-height:1;color:#d8b45a0a;font-weight:900}
+.feature.secondary{background:linear-gradient(135deg,#252016,#141820 70%)}.tag{display:inline-flex;width:max-content;padding:5px 9px;border:1px solid #d8b45a75;border-radius:4px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.feature h3{position:relative;font-size:25px;line-height:1.2;max-width:550px;margin:13px 0 8px}.feature p{position:relative;color:var(--muted);font-size:12px;max-width:530px;margin:0 0 13px}.meta{position:relative;color:#8792a0;font-size:10px;display:flex;gap:14px}
+.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.category{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:17px 12px;min-height:105px;transition:.2s}.category:hover{border-color:var(--gold);transform:translateY(-3px)}.category .ico{font-size:21px;color:var(--gold)}.category b{display:block;font-size:12px;margin-top:8px}.category small{font-size:10px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}.news-list{display:grid;gap:11px}.news-card{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px;border:1px solid var(--line);background:var(--surface);border-radius:11px}.news-thumb{min-height:100px;border-radius:8px;background:linear-gradient(135deg,#34301e,#17212c);display:grid;place-items:center;color:var(--gold);font-size:30px}.news-card h3{font-size:14px;margin:6px 0}.news-card p{font-size:11px;color:var(--muted);margin:0 0 7px}.news-card .meta{font-size:9px}
+.sidebar-box{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px;margin-bottom:13px}.sidebar-box h3{font-size:14px;margin:0 0 12px}.telegram-card{background:linear-gradient(145deg,#15202d,#10151d);border-color:#344456}.telegram-icon{width:40px;height:40px;border-radius:12px;background:#229ed91c;color:#50b8ed;display:grid;place-items:center;font-size:21px;margin-bottom:12px}.sidebar-box p{font-size:11px;color:var(--muted)}.telegram-link{display:block;text-align:center;background:#229ed9;color:white;padding:10px;border-radius:7px;font-size:11px;font-weight:800;margin-top:13px}
+.post-embed{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:hidden}.post-embed-inner{display:flex;justify-content:center;min-height:160px}.post-note{color:var(--muted);font-size:10px;margin:12px 0 0}
+.disclaimer{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;color:#8f9aa8;font-size:10px}
+footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-brand{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:20px}.footer-copy{font-size:10px;color:var(--muted)}
+.searchbar{display:flex;gap:8px;margin-top:16px}.searchbar input{min-width:0;width:100%;background:#0a0e14;border:1px solid var(--line);border-radius:8px;padding:11px 13px;color:white;outline:none;font-size:12px}.searchbar input:focus{border-color:var(--gold)}
+[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}[dir=rtl] .nav,[dir=rtl] .section-head,[dir=rtl] .footer-row{direction:rtl}[dir=rtl] .hero{direction:rtl}[dir=rtl] .hero-art .art-caption{direction:ltr}[dir=rtl] .feature:before{right:auto;left:8%}
+@media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:11px}.brand{min-width:auto}.hero{gap:22px}.category-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.nav{height:66px}.navlinks{display:none}.mobile-menu{display:block}.join{display:none}.hero{grid-template-columns:1fr;padding:52px 0 30px}.hero-art{min-height:240px;grid-row:1}.hero-copy{font-size:14px}.feature-grid,.content-grid{grid-template-columns:1fr}.feature{min-height:250px}.section{padding:28px 0}.section-title{font-size:22px}.section-head{align-items:start}.news-card{grid-template-columns:82px 1fr}.news-thumb{min-height:88px}.footer-row{align-items:start;flex-direction:column}.category-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="container nav">
+  <a class="brand" href="#"><span class="brandmark"><span>V</span></span><span class="brandname">VELTRIX<small>CRYPTO INTELLIGENCE</small></span></a>
+  <nav class="navlinks">
+    <a href="#top" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="#coverage" data-en="Coverage" data-ar="الأقسام">Coverage</a>
+    <a href="#latest" data-en="Latest" data-ar="الأحدث">Latest</a>
+    <a href="#telegram" data-en="Telegram" data-ar="تيليجرام">Telegram</a>
+  </nav>
+  <div class="navright"><button class="lang" id="langBtn">عربي</button><a class="join" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="JOIN TELEGRAM ↗" data-ar="انضم إلى تيليجرام ↗">JOIN TELEGRAM ↗</a><button class="mobile-menu" onclick="document.getElementById('coverage').scrollIntoView()">☰</button></div>
+</div></header>
+<div class="ticker"><div class="container ticker-inner"><span class="ticker-label" data-en="THE BRIEF" data-ar="موجز">THE BRIEF</span><div class="ticker-track"><span data-en="Crypto market updates" data-ar="تحديثات سوق العملات الرقمية">Crypto market updates</span><span data-en="TON & Telegram ecosystem" data-ar="منظومة TON وتيليجرام">TON & Telegram ecosystem</span><span data-en="Airdrops & new projects" data-ar="الإيردروبات والمشاريع الجديدة">Airdrops & new projects</span><span data-en="Listings & TGE alerts" data-ar="تنبيهات الإدراج و TGE">Listings & TGE alerts</span></div></div></div>
+<main id="top">
+<section class="container hero">
+  <div>
+    <div class="kicker" data-en="INDEPENDENT CRYPTO COVERAGE" data-ar="تغطية مستقلة لعالم الكريبتو">INDEPENDENT CRYPTO COVERAGE</div>
+    <h1 data-en="See beyond<br><em>the market.</em>" data-ar="انظر إلى ما وراء<br><em>السوق.</em>">See beyond<br><em>the market.</em></h1>
+    <p class="hero-copy" data-en="Your signal in the noise. Follow the latest crypto developments, TON and Telegram projects, airdrops, token listings and market insights — all in one place." data-ar="مصدر موثوق وسط ضجيج الأخبار. تابع آخر مستجدات العملات الرقمية ومشاريع TON وتيليجرام والإيردروبات وإدراج العملات وتحليلات السوق في مكان واحد.">Your signal in the noise. Follow the latest crypto developments, TON and Telegram projects, airdrops, token listings and market insights — all in one place.</p>
+    <div class="hero-actions"><a class="btn" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="FOLLOW VELTRIX ↗" data-ar="تابع VELTRIX ↗">FOLLOW VELTRIX ↗</a><a class="btn ghost" href="#latest" data-en="EXPLORE UPDATES ↓" data-ar="اكتشف التحديثات ↓">EXPLORE UPDATES ↓</a></div>
+  </div>
+  <div class="hero-art"><div class="orbit"></div><div class="core"><b>V</b></div><div class="art-caption"><span>VELTRIX / DIGITAL ASSETS</span><span>EST. 2026</span></div></div>
+</section>
+
+<section class="container section" id="coverage">
+  <div class="section-head"><div><div class="eyebrow" data-en="EXPLORE THE ECOSYSTEM" data-ar="استكشف المنظومة">EXPLORE THE ECOSYSTEM</div><h2 class="section-title" data-en="Our coverage" data-ar="أقسام التغطية">Our coverage</h2><p class="section-desc" data-en="Focused updates across the crypto landscape." data-ar="تحديثات مركزة حول مختلف مجالات العملات الرقمية.">Focused updates across the crypto landscape.</p></div><a class="text-link" href="https://t.me/VELTRIXDM" target="_blank" data-en="ALL UPDATES ↗" data-ar="كل التحديثات ↗">ALL UPDATES ↗</a></div>
+  <div class="category-grid">
+    <a class="category" href="#latest"><div class="ico">₿</div><b data-en="Crypto News" data-ar="أخبار الكريبتو">Crypto News</b><small data-en="Market & industry" data-ar="السوق والقطاع">Market & industry</small></a>
+    <a class="category" href="#latest"><div class="ico">◈</div><b>TON & Telegram</b><small data-en="Ecosystem updates" data-ar="تحديثات المنظومة">Ecosystem updates</small></a>
+    <a class="category" href="#latest"><div class="ico">✧</div><b data-en="Airdrops" data-ar="الإيردروبات">Airdrops</b><small data-en="Campaigns & claims" data-ar="الحملات والمطالبات">Campaigns & claims</small></a>
+    <a class="category" href="#latest"><div class="ico">⌁</div><b data-en="New Projects" data-ar="مشاريع جديدة">New Projects</b><small data-en="Early discoveries" data-ar="اكتشافات مبكرة">Early discoveries</small></a>
+    <a class="category" href="#latest"><div class="ico">↗</div><b data-en="Listings & TGE" data-ar="الإدراج و TGE">Listings & TGE</b><small data-en="Launch information" data-ar="معلومات الإطلاق">Launch information</small></a>
+    <a class="category" href="#latest"><div class="ico">⌖</div><b data-en="Market Insights" data-ar="تحليل السوق">Market Insights</b><small data-en="Research & context" data-ar="بحث وسياق">Research & context</small></a>
+  </div>
+</section>
+
+<section class="container section" id="latest">
+  <div class="section-head"><div><div class="eyebrow" data-en="EDITOR'S DESK" data-ar="اختيارات التحرير">EDITOR'S DESK</div><h2 class="section-title" data-en="Featured updates" data-ar="تحديثات مميزة">Featured updates</h2><p class="section-desc" data-en="A clean space for your most important stories." data-ar="مساحة منظمة لأهم الأخبار والمنشورات.">A clean space for your most important stories.</p></div></div>
+  <div class="feature-grid">
+    <article class="feature"><span class="tag" data-en="LATEST FROM TELEGRAM" data-ar="الأحدث من تيليجرام">LATEST FROM TELEGRAM</span><h3 data-en="The latest from the VELTRIX channel" data-ar="آخر المستجدات من قناة VELTRIX">The latest from the VELTRIX channel</h3><p data-en="Read the selected channel post directly here, or open the original on Telegram." data-ar="اقرأ منشور القناة المختار هنا مباشرة، أو افتح المنشور الأصلي على تيليجرام.">Read the selected channel post directly here, or open the original on Telegram.</p><div class="meta"><span>VELTRIX</span><span>TELEGRAM</span></div></article>
+    <article class="feature secondary"><span class="tag" data-en="STAY INFORMED" data-ar="ابقَ على اطلاع">STAY INFORMED</span><h3 data-en="Follow the signal, not the noise." data-ar="تابع المعلومة، لا الضجيج.">Follow the signal, not the noise.</h3><p data-en="Join the channel for announcements, research links and project updates." data-ar="انضم إلى القناة لمتابعة الإعلانات وروابط الأبحاث وتحديثات المشاريع.">Join the channel for announcements, research links and project updates.</p><a class="text-link" href="https://t.me/VELTRIXDM" target="_blank" data-en="OPEN CHANNEL ↗" data-ar="افتح القناة ↗">OPEN CHANNEL ↗</a></article>
+  </div>
+  <div class="searchbar"><input id="searchInput" type="search" placeholder="Search VELTRIX topics…" data-en-placeholder="Search VELTRIX topics…" data-ar-placeholder="ابحث في مواضيع VELTRIX…"><button class="lang" onclick="document.getElementById('searchInput').focus()" data-en="SEARCH" data-ar="بحث">SEARCH</button></div>
+  <p class="section-desc" style="margin-top:10px" data-en="Search is a visual starter for the upcoming article archive. Add published articles to make results searchable." data-ar="البحث حالياً واجهة تمهيدية لأرشيف المقالات. أضف المقالات المنشورة لتفعيل نتائج البحث.">Search is a visual starter for the upcoming article archive. Add published articles to make results searchable.</p>
+</section>
+
+<section class="container section" id="telegram">
+  <div class="section-head"><div><div class="eyebrow" data-en="DIRECT FROM THE SOURCE" data-ar="مباشرة من المصدر">DIRECT FROM THE SOURCE</div><h2 class="section-title" data-en="Telegram channel post" data-ar="منشور قناة تيليجرام">Telegram channel post</h2><p class="section-desc" data-en="A featured post from the official VELTRIX channel." data-ar="منشور مميز من قناة VELTRIX الرسمية.">A featured post from the official VELTRIX channel.</p></div></div>
+  <div class="content-grid">
+    <div class="post-embed"><div class="post-embed-inner"><script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="VELTRIXDM/18" data-width="100%"></script></div><p class="post-note" data-en="If Telegram blocks the embed in your browser, use the original post link." data-ar="إذا منع المتصفح عرض المنشور المضمّن، استخدم رابط المنشور الأصلي.">If Telegram blocks the embed in your browser, use the original post link.</p><a class="text-link" href="https://t.me/VELTRIXDM/18" target="_blank" rel="noopener" data-en="OPEN ORIGINAL POST ↗" data-ar="افتح المنشور الأصلي ↗">OPEN ORIGINAL POST ↗</a></div>
+    <aside>
+      <div class="sidebar-box telegram-card"><div class="telegram-icon">➤</div><h3 data-en="Join the VELTRIX channel" data-ar="انضم إلى قناة VELTRIX">Join the VELTRIX channel</h3><p data-en="Get crypto headlines, project discoveries and airdrop updates directly on Telegram." data-ar="احصل على أخبار الكريبتو واكتشافات المشاريع وتحديثات الإيردروبات مباشرة عبر تيليجرام.">Get crypto headlines, project discoveries and airdrop updates directly on Telegram.</p><a class="telegram-link" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="JOIN CHANNEL ↗" data-ar="انضم إلى القناة ↗">JOIN CHANNEL ↗</a></div>
+      <div class="sidebar-box"><h3 data-en="Editorial note" data-ar="ملاحظة تحريرية">Editorial note</h3><p data-en="VELTRIX shares informational content, not financial advice. Always verify links, token details and project announcements through official sources." data-ar="تنشر VELTRIX محتوى معلوماتياً وليس نصائح مالية. تحقق دائماً من الروابط وتفاصيل العملات وإعلانات المشاريع عبر المصادر الرسمية.">VELTRIX shares informational content, not financial advice. Always verify links, token details and project announcements through official sources.</p></div>
+    </aside>
+  </div>
+</section>
+<div class="disclaimer"><div class="container" data-en="DISCLAIMER · Cryptocurrency involves risk. Content is provided for information and education only. Verify every project independently." data-ar="إخلاء مسؤولية · تنطوي العملات الرقمية على مخاطر. يُقدَّم المحتوى لأغراض المعلومات والتثقيف فقط. تحقق من كل مشروع بشكل مستقل.">DISCLAIMER · Cryptocurrency involves risk. Content is provided for information and education only. Verify every project independently.</div></div>
+</main>
+<footer><div class="container footer-row"><div><div class="footer-brand">VELTRIX</div><div class="footer-copy" data-en="Crypto intelligence. Clear signals." data-ar="معرفة الكريبتو. معلومات واضحة.">Crypto intelligence. Clear signals.</div></div><div class="footer-copy">© 2026 VELTRIX · <a href="https://t.me/VELTRIXDM" target="_blank">Telegram ↗</a></div></div></footer>
+<script>
+const langBtn=document.getElementById('langBtn');let lang='en';
+function switchLang(){lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.innerHTML=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder]').forEach(el=>{el.placeholder=el.dataset[lang+'Placeholder']});langBtn.textContent=lang==='en'?'عربي':'English'}
+langBtn.addEventListener('click',switchLang);
+</script>
+</body></html>
