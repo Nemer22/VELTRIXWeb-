@@ -133,6 +133,15 @@ footer{background:#07051a;border-top:1px solid rgba(139,92,246,.25)}
 ::-webkit-scrollbar{width:10px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(#8b5cf6,#38bdf8);border-radius:99px}
 ::-webkit-scrollbar-track{background:#0a0720}
+
+/* VELTRIX_V4_SIDEBAR */
+#velSidebar{position:fixed;inset-inline-start:0;top:76px;bottom:0;width:232px;z-index:25;background:rgba(8,5,22,.96);border-inline-end:1px solid rgba(139,92,246,.3);padding:20px 16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+#velSidebar a{border:1px solid rgba(139,92,246,.25);background:rgba(139,92,246,.08);color:#e9e4ff;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700}
+#velSidebar a:hover{background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff}
+.vel-side-title{color:#38bdf8;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+#coverage{display:none!important}
+@media(min-width:901px){.ticker,main,footer{margin-inline-start:232px}}
+@media(max-width:900px){#velSidebar{position:static;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:12px;border-bottom:1px solid rgba(139,92,246,.3)}#velSidebar a{white-space:nowrap}.vel-side-title{display:none}}
 </style>
 <!-- VELTRIX_SEO_V2 --><link rel="canonical" href="https://nemer22.github.io/VELTRIXWeb-/"><meta property="og:type" content="website"><meta property="og:site_name" content="VELTRIX"><meta property="og:title" content="VELTRIX - Crypto Intelligence"><meta property="og:description" content="VELTRIX - Independent coverage of crypto, TON, Telegram projects, airdrops and token listings."><meta property="og:url" content="https://nemer22.github.io/VELTRIXWeb-/"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"></head>
 <body>
@@ -141,7 +150,7 @@ footer{background:#07051a;border-top:1px solid rgba(139,92,246,.25)}
   <a class="brand" href="#"><span class="brandmark"><span>V</span></span><span class="brandname">VELTRIX<small>CRYPTO INTELLIGENCE</small></span></a>
   <nav class="navlinks">
     <a href="#top" data-en="Home" data-ar="الرئيسية">Home</a>
-    <a href="#coverage" data-en="Coverage" data-ar="الأقسام">Coverage</a>
+    <a href="crypto.html" data-en="Coverage" data-ar="الأقسام">Coverage</a>
     <a href="#latest" data-en="Latest" data-ar="الأحدث">Latest</a>
     <a href="#about" data-en="About" data-ar="حول المنصة">About</a><a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a><a href="#telegram" data-en="Telegram" data-ar="تيليجرام">Telegram</a>
     <a href="#market" data-en="Market" data-ar="السوق">Market</a>
@@ -150,7 +159,7 @@ footer{background:#07051a;border-top:1px solid rgba(139,92,246,.25)}
   <div class="navright"><button class="lang" id="langBtn">عربي</button><a class="join" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="JOIN TELEGRAM ↗" data-ar="انضم إلى تيليجرام ↗">JOIN TELEGRAM ↗</a><button class="mobile-menu" onclick="document.getElementById('coverage').scrollIntoView()">☰</button></div>
 </div></header>
 <div class="ticker"><div class="container ticker-inner"><span class="ticker-label" data-en="THE BRIEF" data-ar="موجز">THE BRIEF</span><div class="ticker-track"><span data-en="Crypto market updates" data-ar="تحديثات سوق العملات الرقمية">Crypto market updates</span><span data-en="TON & Telegram ecosystem" data-ar="منظومة TON وتيليجرام">TON & Telegram ecosystem</span><span data-en="Airdrops & new projects" data-ar="الإيردروبات والمشاريع الجديدة">Airdrops & new projects</span><span data-en="Listings & TGE alerts" data-ar="تنبيهات الإدراج و TGE">Listings & TGE alerts</span></div></div></div>
-<main id="top">
+<aside id="velSidebar"><div class="vel-side-title" data-en="COVERAGE" data-ar="أقسام التغطية">COVERAGE</div><a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a><a href="crypto.html" data-en="Crypto News" data-ar="أخبار الكريبتو">Crypto News</a><a href="ton.html" data-en="TON &amp; Telegram" data-ar="TON وتيليجرام">TON &amp; Telegram</a><a href="airdrops.html" data-en="Airdrops" data-ar="الإيردروبات">Airdrops</a><a href="projects.html" data-en="New Projects" data-ar="مشاريع جديدة">New Projects</a><a href="listings.html" data-en="Listings &amp; TGE" data-ar="الإدراجات و TGE">Listings &amp; TGE</a><a href="insights.html" data-en="Market Insights" data-ar="تحليلات السوق">Market Insights</a><a href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="Telegram channel ↗" data-ar="قناة تيليجرام ↗">Telegram channel ↗</a></aside><main id="top">
 <section class="container hero">
   <div>
     <div class="kicker" data-en="INDEPENDENT CRYPTO COVERAGE" data-ar="تغطية مستقلة لعالم الكريبتو">INDEPENDENT CRYPTO COVERAGE</div>
