@@ -42,6 +42,14 @@ h1{font-size:clamp(43px,6.4vw,76px);line-height:.99;letter-spacing:-2px;margin:2
 .disclaimer{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;color:#8f9aa8;font-size:10px}
 footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-brand{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:20px}.footer-copy{font-size:10px;color:var(--muted)}
 .searchbar{display:flex;gap:8px;margin-top:16px}.searchbar input{min-width:0;width:100%;background:#0a0e14;border:1px solid var(--line);border-radius:8px;padding:11px 13px;color:white;outline:none;font-size:12px}.searchbar input:focus{border-color:var(--gold)}
+
+.market-panel{border:1px solid var(--line);background:linear-gradient(145deg,#111923,#0c1017);border-radius:14px;overflow:hidden}
+.market-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.market-status{font-size:10px;color:var(--muted)}.market-refresh{border:1px solid #66552e;background:#211c10;color:var(--gold2);border-radius:7px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}
+.market-table-wrap{overflow-x:auto}.market-table{width:100%;border-collapse:collapse;min-width:600px}.market-table th,.market-table td{text-align:left;padding:13px 16px;border-bottom:1px solid #242d38;font-size:12px}.market-table th{font-size:10px;color:var(--muted);font-weight:700}.coin-name{display:flex;align-items:center;gap:10px;font-weight:800}.coin-logo{width:28px;height:28px;border-radius:50%;background:#202a35;object-fit:cover}.positive{color:var(--green)}.negative{color:var(--red)}.market-foot{padding:12px 18px;color:var(--muted);font-size:10px}
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.social-card{border:1px solid var(--line);background:linear-gradient(145deg,#151c26,#0e131a);border-radius:13px;padding:20px;display:flex;align-items:center;gap:14px;transition:.2s}.social-card:hover{border-color:var(--gold);transform:translateY(-3px)}.social-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:12px;background:#d8b45a16;color:var(--gold);font-weight:900;font-size:20px}.social-card b{display:block;font-size:14px}.social-card small{color:var(--muted);font-size:10px}.social-arrow{margin-left:auto;color:var(--gold)}
+@media(max-width:680px){.social-grid{grid-template-columns:1fr}.market-table th,.market-table td{padding:11px 12px}}
+
 [dir=rtl] body{font-family:Tahoma,Arial,sans-serif}[dir=rtl] .nav,[dir=rtl] .section-head,[dir=rtl] .footer-row{direction:rtl}[dir=rtl] .hero{direction:rtl}[dir=rtl] .hero-art .art-caption{direction:ltr}[dir=rtl] .feature:before{right:auto;left:8%}
 @media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:11px}.brand{min-width:auto}.hero{gap:22px}.category-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:680px){.nav{height:66px}.navlinks{display:none}.mobile-menu{display:block}.join{display:none}.hero{grid-template-columns:1fr;padding:52px 0 30px}.hero-art{min-height:240px;grid-row:1}.hero-copy{font-size:14px}.feature-grid,.content-grid{grid-template-columns:1fr}.feature{min-height:250px}.section{padding:28px 0}.section-title{font-size:22px}.section-head{align-items:start}.news-card{grid-template-columns:82px 1fr}.news-thumb{min-height:88px}.footer-row{align-items:start;flex-direction:column}.category-grid{grid-template-columns:repeat(2,1fr)}}
@@ -56,6 +64,8 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
     <a href="#coverage" data-en="Coverage" data-ar="الأقسام">Coverage</a>
     <a href="#latest" data-en="Latest" data-ar="الأحدث">Latest</a>
     <a href="#telegram" data-en="Telegram" data-ar="تيليجرام">Telegram</a>
+    <a href="#market" data-en="Market" data-ar="السوق">Market</a>
+    <a href="#community" data-en="Community" data-ar="مجتمعنا">Community</a>
   </nav>
   <div class="navright"><button class="lang" id="langBtn">عربي</button><a class="join" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="JOIN TELEGRAM ↗" data-ar="انضم إلى تيليجرام ↗">JOIN TELEGRAM ↗</a><button class="mobile-menu" onclick="document.getElementById('coverage').scrollIntoView()">☰</button></div>
 </div></header>
@@ -93,6 +103,22 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
   <p class="section-desc" style="margin-top:10px" data-en="Search is a visual starter for the upcoming article archive. Add published articles to make results searchable." data-ar="البحث حالياً واجهة تمهيدية لأرشيف المقالات. أضف المقالات المنشورة لتفعيل نتائج البحث.">Search is a visual starter for the upcoming article archive. Add published articles to make results searchable.</p>
 </section>
 
+
+<section class="container section" id="market">
+  <div class="section-head"><div><div class="eyebrow" data-en="LIVE MARKET DATA" data-ar="بيانات السوق المباشرة">LIVE MARKET DATA</div><h2 class="section-title" data-en="Crypto market" data-ar="سوق العملات الرقمية">Crypto market</h2><p class="section-desc" data-en="Live prices and 24-hour performance for leading digital assets." data-ar="أسعار العملات الرقمية وأداء آخر 24 ساعة.">Live prices and 24-hour performance for leading digital assets.</p></div><span class="text-link">USD</span></div>
+  <div class="market-panel"><div class="market-toolbar"><div><b data-en="Top crypto assets" data-ar="أبرز العملات الرقمية">Top crypto assets</b><div class="market-status" id="marketStatus" data-en="Connecting to market data…" data-ar="جارٍ الاتصال ببيانات السوق…">Connecting to market data…</div></div><button class="market-refresh" id="refreshMarket" data-en="↻ Refresh prices" data-ar="↻ تحديث الأسعار">↻ Refresh prices</button></div>
+  <div class="market-table-wrap"><table class="market-table"><thead><tr><th>#</th><th data-en="ASSET" data-ar="العملة">ASSET</th><th data-en="PRICE" data-ar="السعر">PRICE</th><th data-en="24H CHANGE" data-ar="تغير 24 ساعة">24H CHANGE</th><th data-en="MARKET CAP" data-ar="القيمة السوقية">MARKET CAP</th></tr></thead><tbody id="marketRows"><tr><td colspan="5" style="text-align:center;color:#9ba6b5;padding:26px" data-en="Loading live prices…" data-ar="جارٍ تحميل الأسعار المباشرة…">Loading live prices…</td></tr></tbody></table></div>
+  <div class="market-foot" data-en="Data provided by CoinGecko. Prices are indicative and may be delayed or temporarily unavailable. Not investment advice." data-ar="مصدر البيانات CoinGecko. الأسعار استرشادية وقد تتأخر أو تتوقف مؤقتاً. هذا المحتوى ليس نصيحة استثمارية.">Data provided by CoinGecko. Prices are indicative and may be delayed or temporarily unavailable. Not investment advice.</div></div>
+</section>
+<section class="container section" id="community">
+  <div class="section-head"><div><div class="eyebrow" data-en="CONNECT WITH VELTRIX" data-ar="تواصل مع VELTRIX">CONNECT WITH VELTRIX</div><h2 class="section-title" data-en="Join our community" data-ar="تابع قنواتنا">Join our community</h2><p class="section-desc" data-en="Follow VELTRIX across our official social channels." data-ar="تابع VELTRIX عبر قنواتنا الرسمية على منصات التواصل.">Follow VELTRIX across our official social channels.</p></div></div>
+  <div class="social-grid">
+    <a class="social-card" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener"><span class="social-icon">➤</span><span><b>Telegram</b><small>@VELTRIXDM</small></span><span class="social-arrow">↗</span></a>
+    <a class="social-card" href="https://youtube.com/@iska-dz" target="_blank" rel="noopener"><span class="social-icon">▶</span><span><b>YouTube</b><small>@iska-dz</small></span><span class="social-arrow">↗</span></a>
+    <a class="social-card" href="https://www.tiktok.com/@signaldmt" target="_blank" rel="noopener"><span class="social-icon">♪</span><span><b>TikTok</b><small>@signaldmt</small></span><span class="social-arrow">↗</span></a>
+  </div>
+</section>
+
 <section class="container section" id="telegram">
   <div class="section-head"><div><div class="eyebrow" data-en="DIRECT FROM THE SOURCE" data-ar="مباشرة من المصدر">DIRECT FROM THE SOURCE</div><h2 class="section-title" data-en="Telegram channel post" data-ar="منشور قناة تيليجرام">Telegram channel post</h2><p class="section-desc" data-en="A featured post from the official VELTRIX channel." data-ar="منشور مميز من قناة VELTRIX الرسمية.">A featured post from the official VELTRIX channel.</p></div></div>
   <div class="content-grid">
@@ -105,10 +131,15 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
 </section>
 <div class="disclaimer"><div class="container" data-en="DISCLAIMER · Cryptocurrency involves risk. Content is provided for information and education only. Verify every project independently." data-ar="إخلاء مسؤولية · تنطوي العملات الرقمية على مخاطر. يُقدَّم المحتوى لأغراض المعلومات والتثقيف فقط. تحقق من كل مشروع بشكل مستقل.">DISCLAIMER · Cryptocurrency involves risk. Content is provided for information and education only. Verify every project independently.</div></div>
 </main>
-<footer><div class="container footer-row"><div><div class="footer-brand">VELTRIX</div><div class="footer-copy" data-en="Crypto intelligence. Clear signals." data-ar="معرفة الكريبتو. معلومات واضحة.">Crypto intelligence. Clear signals.</div></div><div class="footer-copy">© 2026 VELTRIX · <a href="https://t.me/VELTRIXDM" target="_blank">Telegram ↗</a></div></div></footer>
+<footer><div class="container footer-row"><div><div class="footer-brand">VELTRIX</div><div class="footer-copy" data-en="Crypto intelligence. Clear signals." data-ar="معرفة الكريبتو. معلومات واضحة.">Crypto intelligence. Clear signals.</div></div><div class="footer-copy">© 2026 VELTRIX · <a href="https://t.me/VELTRIXDM" target="_blank">Telegram ↗</a> · <a href="https://youtube.com/@iska-dz" target="_blank">YouTube ↗</a> · <a href="https://www.tiktok.com/@signaldmt" target="_blank">TikTok ↗</a></div></div></footer>
 <script>
 const langBtn=document.getElementById('langBtn');let lang='en';
 function switchLang(){lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(el=>{el.innerHTML=el.dataset[lang]});document.querySelectorAll('[data-en-placeholder]').forEach(el=>{el.placeholder=el.dataset[lang+'Placeholder']});langBtn.textContent=lang==='en'?'عربي':'English'}
 langBtn.addEventListener('click',switchLang);
+const marketRows=document.getElementById('marketRows'),marketStatus=document.getElementById('marketStatus');
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n<1?6:2}).format(n);
+const compact=n=>new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(n);
+async function loadMarket(){marketStatus.textContent=lang==='ar'?'جارٍ تحديث بيانات السوق…':'Updating market data…';try{const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=10&page=1&sparkline=false';const response=await fetch(url,{headers:{accept:'application/json'}});if(!response.ok)throw new Error('Market API unavailable');const coins=await response.json();marketRows.innerHTML=coins.map((c,i)=>`<tr><td>${i+1}</td><td><span class="coin-name"><img class="coin-logo" src="${c.image}" alt="" loading="lazy"><span>${c.name}<small style="display:block;color:#8f9aa8;font-weight:500">${c.symbol.toUpperCase()}</small></span></span></td><td>${money(c.current_price)}</td><td class="${c.price_change_percentage_24h>=0?'positive':'negative'}">${c.price_change_percentage_24h==null?'—':(c.price_change_percentage_24h>0?'+':'')+c.price_change_percentage_24h.toFixed(2)+'%'}</td><td>${money(c.market_cap).replace(/\.00$/,'')}</td></tr>`).join('');marketStatus.textContent=(lang==='ar'?'آخر تحديث: ':'Last updated: ')+new Date().toLocaleTimeString(lang==='ar'?'ar-DZ':'en-US')}catch(e){marketRows.innerHTML=`<tr><td colspan="5" style="text-align:center;color:#e58d8d;padding:24px">${lang==='ar'?'تعذر تحميل الأسعار حالياً. حاول التحديث لاحقاً.':'Live prices are temporarily unavailable. Please try again later.'}</td></tr>`;marketStatus.textContent=lang==='ar'?'مصدر الأسعار غير متاح مؤقتاً':'Market data temporarily unavailable'}}
+document.getElementById('refreshMarket').addEventListener('click',loadMarket);loadMarket();setInterval(loadMarket,60000);
 </script>
 </body></html>

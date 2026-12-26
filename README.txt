@@ -1,26 +1,24 @@
-VELTRIX PRO — Bilingual website starter
-========================================
+VELTRIX — Updated website package
+=================================
 
-Included:
-- index.html: responsive Arabic/English crypto media landing page.
-- README.txt: publishing instructions.
+Files:
+- index.html: responsive bilingual VELTRIX site with black/gold design.
 
-Publish free using GitHub Pages:
-1. Sign in at https://github.com
-2. Create a PUBLIC repository named exactly YOUR-GITHUB-USERNAME.github.io
-3. Upload index.html to the repository root.
-4. Open Settings > Pages.
-5. Under Build and deployment choose "Deploy from a branch", branch "main", folder "/ (root)", then Save.
-6. Visit https://YOUR-GITHUB-USERNAME.github.io after GitHub finishes publishing.
+Included updates:
+- Official social links: Telegram https://t.me/VELTRIXDM, YouTube https://youtube.com/@iska-dz, TikTok https://www.tiktok.com/@signaldmt
+- Crypto market table showing the top 10 assets by market capitalization, USD price, 24-hour change and market cap.
+- Market data is requested from CoinGecko's public API and refreshed every 60 seconds. Availability/rate limits are controlled by CoinGecko; if the API is unavailable, the page displays a message rather than fabricated prices.
+- Arabic/English language switch and responsive mobile layout.
 
-Current Telegram links:
-- Channel: https://t.me/VELTRIXDM
-- Embedded post: https://t.me/VELTRIXDM/18
+Update the existing GitHub Pages site WITHOUT changing its URL:
+1. Download and extract this ZIP on your phone.
+2. Open your existing GitHub repository: nemer22/VELTRIXWeb-.
+3. Replace the existing index.html in the repository root with this new index.html (keep the filename exactly index.html).
+4. Commit the change to the same main branch.
+5. GitHub Pages will redeploy automatically. The repository name and Pages settings must remain unchanged, so the site URL remains:
+   https://nemer22.github.io/VELTRIXWeb-/
 
-Important:
-- This is a professional front-end starter, not a full news CMS.
-- The featured Telegram post is embedded. Telegram's widget controls whether it loads in a visitor's browser.
-- News cards/search/archive are ready as a design direction but do not contain invented live news.
-- To publish new articles automatically, add a content source or Telegram bot/API integration in a later phase.
-- Replace placeholder links with your other official channels when available.
-- GitHub Pages is free for public repositories on the GitHub Free plan. A custom domain is optional and usually paid.
+Notes:
+- No Telegram bot token or API secret is included in this front-end package.
+- The live Telegram auto-post integration is a separate next phase and is not yet enabled by this ZIP.
+- The market section uses public CoinGecko API access and may be subject to rate limits or browser/network availability.
