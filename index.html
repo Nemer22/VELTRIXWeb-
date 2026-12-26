@@ -74,8 +74,67 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
 @keyframes velPulse{to{background-position:-200% 0}}
 .vel-toast{position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;background:var(--surface2);border:1px solid var(--gold);color:var(--white);border-radius:10px;padding:12px 16px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;max-width:82vw}
 .vel-toast.show{opacity:1}
+
+/* VELTRIX_V3_STYLE */
+:root{--max:1240px;--bg:#05030d;--surface:#0d0a1f;--surface2:#14102b;--line:#2a2350;--gold:#8b5cf6;--gold2:#38bdf8;--white:#f4f2ff;--muted:#a7a3c7}
+html{background:#05030d}
+body{background:radial-gradient(900px 480px at 85% -5%,rgba(139,92,246,.28),transparent 60%),radial-gradient(800px 420px at -10% 25%,rgba(56,189,248,.16),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(139,92,246,.14),transparent 60%),#05030d;font-family:Inter,Tajawal,Arial,sans-serif}
+[dir="rtl"] body{font-family:Tajawal,Inter,Arial,sans-serif}
+h1,.brandname,.section-title,.feature h3{font-family:"Space Grotesk",Tajawal,Inter,sans-serif}
+[dir="rtl"] h1,[dir="rtl"] .section-title{font-family:Tajawal,Inter,sans-serif}
+.topline{height:4px;background:linear-gradient(90deg,#8b5cf6,#38bdf8,#8b5cf6);background-size:200% 100%;animation:velShift 6s linear infinite}
+@keyframes velShift{to{background-position:200% 0}}
+header{background:rgba(6,4,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(139,92,246,.22)}
+.nav{height:72px}
+.brandmark{border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border:0;box-shadow:0 8px 30px rgba(139,92,246,.45)}
+.brandmark span{color:#fff}
+.brandname{letter-spacing:4px}
+.brandname small{color:#38bdf8}
+.navlinks a{padding:9px 13px;border-radius:999px}
+.navlinks a:hover{background:rgba(139,92,246,.16);color:#fff}
+.join{background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px rgba(139,92,246,.4)}
+.lang{border-radius:999px;background:rgba(139,92,246,.14)}
+.ticker{background:rgba(9,6,24,.85);border-bottom:1px solid rgba(56,189,248,.16)}
+.ticker-label{background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border-radius:0 8px 8px 0}
+.hero{padding:86px 0 64px;gap:56px}
+.kicker{color:#38bdf8;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);width:max-content;padding:7px 13px;border-radius:999px}
+.kicker:before{display:none}
+h1 em{background:linear-gradient(90deg,#8b5cf6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border:0;padding:14px 22px;box-shadow:0 10px 30px rgba(139,92,246,.35)}
+.btn.ghost{background:rgba(139,92,246,.1);color:#e9e4ff;border:1px solid rgba(139,92,246,.45);box-shadow:none}
+.hero-art{min-height:360px;border-radius:24px;border:1px solid rgba(139,92,246,.35);background:radial-gradient(400px 240px at 70% 15%,rgba(56,189,248,.22),transparent 60%),radial-gradient(420px 260px at 20% 85%,rgba(139,92,246,.3),transparent 60%),#0a0720;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.vel-dash{position:relative;z-index:2;width:100%;height:100%;padding:22px;display:flex;flex-direction:column;gap:16px}
+.vel-dash-top{display:flex;align-items:center;justify-content:space-between;color:#a7a3c7;font-size:10px;letter-spacing:2px}
+.vel-dots{display:flex;gap:6px}
+.vel-dots i{width:9px;height:9px;border-radius:50%;background:#8b5cf6;display:block}
+.vel-dots i:nth-child(2){background:#38bdf8}
+.vel-dots i:nth-child(3){background:#2a2350}
+.vel-bars{display:flex;align-items:flex-end;gap:10px;flex:1;padding:12px 2px 0}
+.vel-bars i{flex:1;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#38bdf8,#8b5cf6);display:block;animation:velFloat 3.2s ease-in-out infinite}
+@keyframes velFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.vel-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vel-chip{border:1px solid rgba(56,189,248,.4);color:#bfe9ff;background:rgba(56,189,248,.1);border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800}
+.vel-chip:hover{background:rgba(139,92,246,.25);color:#fff}
+.vel-dash-bot{display:flex;justify-content:space-between;color:#8f8bb5;font-size:9px;letter-spacing:2px}
+.feature,.vel-card,.category,.social-card,.market-panel{border-radius:20px;border:1px solid rgba(139,92,246,.22);background:linear-gradient(160deg,rgba(139,92,246,.12),rgba(13,10,31,.92) 45%);transition:transform .25s,border-color .25s,box-shadow .25s}
+.feature:hover,.vel-card:hover,.category:hover,.social-card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.55);box-shadow:0 18px 44px rgba(139,92,246,.25)}
+.feature:before{color:rgba(139,92,246,.08)}
+.tag{border-color:rgba(56,189,248,.5);color:#38bdf8;background:rgba(56,189,248,.08);border-radius:999px}
+.section-title{font-size:32px}
+.eyebrow{color:#38bdf8}
+.vel-btn{border-radius:999px;background:rgba(139,92,246,.14)}
+.vel-btn:hover{background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff}
+.market-table th{color:#38bdf8}
+.vel-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.vel-in{opacity:1;transform:none}
+footer{background:#07051a;border-top:1px solid rgba(139,92,246,.25)}
+@media(max-width:640px){.hero{padding:54px 0 40px}.section-title{font-size:25px}.navlinks{display:none}.vel-bars{gap:6px}}
+::selection{background:#8b5cf6;color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#8b5cf6,#38bdf8);border-radius:99px}
+::-webkit-scrollbar-track{background:#0a0720}
 </style>
-<!-- VELTRIX_SEO_V2 --><link rel="canonical" href="https://nemer22.github.io/VELTRIXWeb-/"><meta property="og:type" content="website"><meta property="og:site_name" content="VELTRIX"><meta property="og:title" content="VELTRIX - Crypto Intelligence"><meta property="og:description" content="VELTRIX - Independent coverage of crypto, TON, Telegram projects, airdrops and token listings."><meta property="og:url" content="https://nemer22.github.io/VELTRIXWeb-/"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow"></head>
+<!-- VELTRIX_SEO_V2 --><link rel="canonical" href="https://nemer22.github.io/VELTRIXWeb-/"><meta property="og:type" content="website"><meta property="og:site_name" content="VELTRIX"><meta property="og:title" content="VELTRIX - Crypto Intelligence"><meta property="og:description" content="VELTRIX - Independent coverage of crypto, TON, Telegram projects, airdrops and token listings."><meta property="og:url" content="https://nemer22.github.io/VELTRIXWeb-/"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"></head>
 <body>
 <div class="topline"></div>
 <header><div class="container nav">
@@ -99,7 +158,7 @@ footer{padding:35px 0 25px}.footer-row{display:flex;justify-content:space-betwee
     <p class="hero-copy" data-en="Your signal in the noise. Follow the latest crypto developments, TON and Telegram projects, airdrops, token listings and market insights — all in one place." data-ar="مصدر موثوق وسط ضجيج الأخبار. تابع آخر مستجدات العملات الرقمية ومشاريع TON وتيليجرام والإيردروبات وإدراج العملات وتحليلات السوق في مكان واحد.">Your signal in the noise. Follow the latest crypto developments, TON and Telegram projects, airdrops, token listings and market insights — all in one place.</p>
     <div class="hero-actions"><a class="btn" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener" data-en="FOLLOW VELTRIX ↗" data-ar="تابع VELTRIX ↗">FOLLOW VELTRIX ↗</a><a class="btn ghost" href="#latest" data-en="EXPLORE UPDATES ↓" data-ar="اكتشف التحديثات ↓">EXPLORE UPDATES ↓</a></div>
   </div>
-  <div class="hero-art"><div class="orbit"></div><div class="core"><b>V</b></div><div class="art-caption"><span>VELTRIX / DIGITAL ASSETS</span><span>EST. 2026</span></div></div>
+  <div class="hero-art"><div class="vel-dash"><div class="vel-dash-top"><span>VELTRIX / LIVE DESK</span><span class="vel-dots"><i></i><i></i><i></i></span></div><div class="vel-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:62%;animation-delay:.3s"></i><i style="height:48%;animation-delay:.6s"></i><i style="height:80%;animation-delay:.9s"></i><i style="height:58%;animation-delay:1.2s"></i><i style="height:94%;animation-delay:1.5s"></i></div><div class="vel-chips"><a class="vel-chip" href="https://t.me/VELTRIXDM" target="_blank" rel="noopener">Channel ↗</a><a class="vel-chip" href="#latest">Latest posts</a><a class="vel-chip" href="#market">Live market</a><a class="vel-chip" href="#channels">Featured</a></div><div class="vel-dash-bot"><span>VELTRIX / DIGITAL ASSETS</span><span>EST. 2026</span></div></div></div>
 </section>
 
 <section class="container section" id="coverage">
@@ -261,6 +320,19 @@ loadStats();
 var searchInput=document.getElementById('searchInput');
 if(searchInput){searchInput.addEventListener('input',function(){var q=searchInput.value.trim().toLowerCase();var visible=0;document.querySelectorAll('.vel-card').forEach(function(card){var show=!q||card.textContent.toLowerCase().includes(q);card.style.display=show?'':'none';if(show){visible++;}});if(q&&visible===0){showToast(txt('No posts match your search.','لا توجد منشورات تطابق بحثك.'));}});}
 try{new MutationObserver(function(){loadStats();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});}catch(e){}
+})();
+</script>
+<script>
+/* VELTRIX_V3_JS */
+(function(){
+function revealInit(){
+try{
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vel-in');io.unobserve(e.target);}});},{threshold:0.08});
+document.querySelectorAll('.section,.feature,.vel-card,.category,.social-card,.vel-stat').forEach(function(el){el.classList.add('vel-reveal');io.observe(el);});
+}catch(e){}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',revealInit);}else{revealInit();}
+try{var gp=document.getElementById('velPosts');if(gp){new MutationObserver(function(){gp.querySelectorAll('.vel-card').forEach(function(el){el.classList.add('vel-in');});}).observe(gp,{childList:true});}}catch(e){}
 })();
 </script>
 </body></html>
