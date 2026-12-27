@@ -4,70 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070510">
-<title>مسابقات VELTRIX</title>
+<title>المسابقات — VELTRIX</title>
+<meta name="description" content="VELTRIX quizzes — المسابقات">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#070510;color:#f4f2ff;font-family:Arial,sans-serif}.wrap{width:min(640px,94%);margin:auto;padding:28px 0 48px}.brand{color:#38bdf8;font-size:11px;font-weight:900;letter-spacing:3px;text-align:center}h1{font-size:24px;text-align:center;margin:10px 0 4px}.sub{color:#a7a3c7;font-size:12px;text-align:center;margin-bottom:20px}.card{border:1px solid rgba(139,92,246,.4);background:#0d0a1f;border-radius:18px;padding:20px}.q{font-size:17px;font-weight:700;line-height:1.7;margin-bottom:16px}.opt{display:block;width:100%;text-align:right;background:#14102b;color:#f4f2ff;border:1px solid #2a2350;border-radius:12px;padding:13px 14px;margin:8px 0;font-size:14px;cursor:pointer}.opt:hover{border-color:#8b5cf6}.opt.correct{background:#052e16;border-color:#22c55e;color:#bbf7d0}.opt.wrong{background:#3b0764;border-color:#a855f7;color:#f3e8ff}.explain{color:#a7a3c7;font-size:13px;line-height:1.7;min-height:22px;margin-top:10px}.main{display:block;width:100%;margin-top:16px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border:0;border-radius:999px;padding:14px;font-size:15px;font-weight:800;cursor:pointer}.prog{color:#a7a3c7;font-size:12px;text-align:center;margin-top:12px}.big{font-size:44px;font-weight:900;text-align:center;background:linear-gradient(135deg,#8b5cf6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.msg{text-align:center;color:#a7a3c7;line-height:1.8}.empty{color:#a7a3c7;text-align:center;padding:24px 0;line-height:1.8}
+*{box-sizing:border-box}body{margin:0;background:#070510;color:#f4f2ff;font-family:Inter,Arial,sans-serif}header{border-bottom:1px solid #2a2350;padding:14px 5%;display:flex;align-items:center;gap:12px}header a{color:#38bdf8;font-weight:900;letter-spacing:3px;text-decoration:none}.wrap{width:min(700px,94%);margin:auto;padding:28px 0 60px}.eyebrow{color:#38bdf8;font-size:10px;letter-spacing:3px;font-weight:900}h1{font-size:30px;margin:8px 0}.desc{color:#a7a3c7;line-height:1.7;font-size:14px}.bar{height:8px;background:#14102b;border-radius:99px;overflow:hidden;margin:18px 0}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#38bdf8);width:0%}.meta{color:#a7a3c7;font-size:12px;margin-bottom:10px}.card{border:1px solid rgba(139,92,246,.35);background:#0d0a1f;border-radius:18px;padding:20px}.q{font-size:19px;font-weight:800;line-height:1.6;margin-bottom:16px;white-space:pre-wrap}.opt{display:block;width:100%;text-align:start;background:#14102b;color:#f4f2ff;border:1px solid #2a2350;border-radius:12px;padding:14px;margin:8px 0;font-size:15px;font-weight:700;cursor:pointer}.opt:hover{border-color:#8b5cf6}.opt.right{background:#0f2b1d;border-color:#22c55e;color:#bbf7d0}.opt.wrong{background:#2b0f16;border-color:#ef4444;color:#fecaca}.opt:disabled{opacity:.85;cursor:default}.exp{margin-top:14px;background:#14102b;border-radius:12px;padding:12px;color:#c4b5fd;font-size:13px;line-height:1.7;display:none}.next{margin-top:16px;width:100%;background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:900;cursor:pointer;display:none}.finish{margin-top:16px;width:100%;background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:900;cursor:pointer}.score{font-size:42px;font-weight:900;text-align:center;margin:16px 0}.empty{color:#a7a3c7;margin-top:20px;line-height:1.8}.lang{background:#14102b;color:#38bdf8;border:1px solid #2a2350;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;margin-inline-start:auto}`
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="brand">VELTRIX · QUIZ</div>
-<h1>مسابقة VELTRIX</h1>
-<div class="sub">أجب على الأسئلة واجمع النقاط</div>
-<div class="card">
-<div id="box"></div>
-<button id="mainBtn" class="main" style="display:none"></button>
-<div id="prog" class="prog"></div>
-</div>
-</div>
+<header><a href="index.html">VELTRIX</a><button class="lang" id="langBtn">English</button></header>
+<main class="wrap">
+<div class="eyebrow" data-en="VELTRIX QUIZZES" data-ar="مسابقات VELTRIX">مسابقات VELTRIX</div>
+<h1 data-en="Quizzes" data-ar="المسابقات">المسابقات</h1>
+<p class="desc" data-en="Answer the questions and send your score to the bot." data-ar="أجب عن الأسئلة وأرسل نتيجتك إلى البوت.">أجب عن الأسئلة وأرسل نتيجتك إلى البوت.</p>
+<div id="app"></div>
+<p id="empty" class="empty" style="display:none"></p>
+</main>
 <script>
-var QS=[];
-QS=(QS||[]).slice();
-for(var i=QS.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=QS[i];QS[i]=QS[j];QS[j]=t;}
-QS=QS.slice(0,10);
-var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
-if(tg){try{tg.ready();tg.expand();}catch(e){}}
-var idx=0,score=0,answered=false,done=false;
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function render(){
-var box=document.getElementById("box");var prog=document.getElementById("prog");var btn=document.getElementById("mainBtn");
-if(!QS.length){box.innerHTML="<div class="empty">لا توجد أسئلة بعد. عد لاحقا.</div>";prog.textContent="";btn.style.display="none";return;}
-if(idx>=QS.length){finish();return;}
-var q=QS[idx];answered=false;
-prog.textContent="السؤال "+(idx+1)+" من "+QS.length+" · النقاط: "+score;
-var h="<div class="q">"+esc(q.question)+"</div><div>";
-for(var k=0;k<q.options.length;k++){h+="<button class="opt" data-i=""+k+"">"+esc(q.options[k])+"</button>";}
-h+="</div><div id="explain" class="explain"></div>";
-box.innerHTML=h;btn.style.display="none";btn.onclick=null;
-var opts=box.querySelectorAll(".opt");
-for(var m=0;m<opts.length;m++){opts[m].addEventListener("click",function(){pick(parseInt(this.getAttribute("data-i"),10));});}
+var EMBEDDED=[];
+var QUESTIONS=EMBEDDED||[];
+var idx=0;
+var score=0;
+var answered=false;
+var app=document.getElementById('app');
+var emptyEl=document.getElementById('empty');
+function curLang(){return document.documentElement.lang==='ar'?'ar':'en';}
+function txt(en,ar){return curLang()==='ar'?ar:en;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function renderEmpty(){app.innerHTML='';emptyEl.style.display='block';emptyEl.textContent=txt('No questions yet. New quizzes will appear here automatically.','لا توجد أسئلة بعد. ستظهر المسابقات الجديدة هنا تلقائيا.');}
+function renderQ(){
+  answered=false;
+  if(!QUESTIONS.length){renderEmpty();return;}
+  if(idx>=QUESTIONS.length){renderResult();return;}
+  var q=QUESTIONS[idx];
+  var pct=Math.round((idx/QUESTIONS.length)*100);
+  var html='<div class="bar"><i style="width:'+pct+'%"></i></div>';
+  html+='<div class="meta">'+txt('Question','سؤال')+' '+(idx+1)+' / '+QUESTIONS.length+' · '+txt('Score','النقاط')+': '+score+'</div>';
+  html+='<div class="card"><div class="q">'+esc(q.question||'')+'</div><div id="opts">';
+  var opts=q.options||[];
+  for(var i=0;i<opts.length;i++){html+='<button class="opt" data-i="'+i+'">'+(i+1)+'. '+esc(opts[i])+'</button>';}
+  html+='</div><div class="exp" id="exp"></div><button class="next" id="nextBtn">'+txt('Next','التالي')+'</button></div>';
+  app.innerHTML=html;
+  var btns=app.querySelectorAll('.opt');
+  for(var b=0;b<btns.length;b++){btns[b].addEventListener('click',onPick);}
+  document.getElementById('nextBtn').addEventListener('click',function(){idx++;renderQ();});
 }
-function pick(i){
-if(answered){return;}answered=true;
-var q=QS[idx];var correct=(i===q.answer);if(correct){score++;}
-var box=document.getElementById("box");var opts=box.querySelectorAll(".opt");
-for(var m=0;m<opts.length;m++){var v=parseInt(opts[m].getAttribute("data-i"),10);if(v===q.answer){opts[m].classList.add("correct");}else if(v===i){opts[m].classList.add("wrong");}}
-var ex=document.getElementById("explain");
-var line=correct?"إجابة صحيحة":"إجابة خاطئة. الصحيحة: "+esc(q.options[q.answer]||"");
-if(q.explain){line=line+" — "+esc(q.explain);}
-ex.textContent=line;
-document.getElementById("prog").textContent="السؤال "+(idx+1)+" من "+QS.length+" · النقاط: "+score;
-var btn=document.getElementById("mainBtn");btn.style.display="block";btn.textContent=(idx+1<QS.length)?"السؤال التالي":"عرض النتيجة";
-btn.onclick=function(){idx++;render();};
+function onPick(ev){
+  if(answered){return;}
+  answered=true;
+  var i=parseInt(ev.currentTarget.getAttribute('data-i'),10);
+  var q=QUESTIONS[idx];
+  var correct=(q.answer===i);
+  if(correct){score++;}
+  var btns=app.querySelectorAll('.opt');
+  for(var b=0;b<btns.length;b++){
+    btns[b].disabled=true;
+    var bi=parseInt(btns[b].getAttribute('data-i'),10);
+    if(bi===q.answer){btns[b].classList.add('right');}
+    else if(bi===i){btns[b].classList.add('wrong');}
+  }
+  var exp=document.getElementById('exp');
+  var msg=correct?txt('Correct!','إجابة صحيحة!'):txt('Wrong. Correct answer: ','خطأ. الإجابة الصحيحة: ')+esc((q.options||[])[q.answer]||'');
+  if(q.explain){msg+='<br>'+esc(q.explain);}
+  exp.innerHTML=msg;
+  exp.style.display='block';
+  document.getElementById('nextBtn').style.display='block';
 }
-function finish(){
-var box=document.getElementById("box");var prog=document.getElementById("prog");var btn=document.getElementById("mainBtn");
-var pct=QS.length?Math.round((score/ QS.length)*100):0;
-box.innerHTML="<div class="big">"+score+" / "+QS.length+"</div><p class="msg">نتيجتك<br>"+pct+"%<br>أرسل النتيجة إلى البوت لحفظها.</p>";
-prog.textContent="";btn.style.display="block";btn.textContent="إرسال النتيجة إلى البوت";
-btn.onclick=function(){
-if(done){return;}done=true;
-var data=JSON.stringify({quiz:"veltrix",score:score,total:QS.length});
-if(tg&&tg.sendData){tg.sendData(data);}else{btn.textContent="افتح التطبيق من تيليجرام لإرسال النتيجة";done=false;}
-};
+function renderResult(){
+  var total=QUESTIONS.length;
+  var pct=total?Math.round((score/total)*100):0;
+  var html='<div class="card"><div style="text-align:center;font-weight:800">'+txt('Your score','نتيجتك')+'</div><div class="score">'+score+' / '+total+'</div><div style="text-align:center;color:#a7a3c7">'+pct+'%</div><button class="finish" id="sendBtn">'+txt('Send result to bot','إرسال النتيجة إلى البوت')+'</button><button class="next" id="againBtn" style="display:block">'+txt('Play again','العب مرة أخرى')+'</button></div>';
+  app.innerHTML=html;
+  document.getElementById('againBtn').addEventListener('click',function(){idx=0;score=0;renderQ();});
+  document.getElementById('sendBtn').addEventListener('click',function(){
+    var data=JSON.stringify({action:'quiz_done',score:score,total:total});
+    try{
+      if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.sendData){Telegram.WebApp.sendData(data);}
+      else{alert(txt('Open this page from the bot button to send your result.','افتح هذه الصفحة من زر البوت لإرسال النتيجة.'));}
+    }catch(e){}
+  });
+  try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.MainButton.setText(txt('Send result to bot','إرسال النتيجة إلى البوت'));Telegram.WebApp.MainButton.show();}}catch(e){}
 }
-render();
+function loadQuestions(){
+  fetch('quiz.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok){throw new Error('bad');}return r.json();}).then(function(j){var qs=(j&&j.questions)||[];if(qs.length){QUESTIONS=qs;}renderQ();}).catch(function(){renderQ();});
+}
+var langBtn=document.getElementById('langBtn');
+function applyLang(l){
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-en][data-ar]').forEach(function(el){el.textContent=el.dataset[l];});
+  langBtn.textContent=l==='en'?'عربي':'English';
+  try{localStorage.setItem('veltrix_lang',l);}catch(e){}
+}
+function switchLang(){applyLang(curLang()==='en'?'ar':'en');renderQ();}
+langBtn.addEventListener('click',switchLang);
+try{
+  var saved=localStorage.getItem('veltrix_lang');
+  var tgLang='';
+  try{if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user){tgLang=Telegram.WebApp.initDataUnsafe.user.language_code||'';}}catch(e){}
+  if(saved==='en'||saved==='ar'){applyLang(saved);}
+  else if((tgLang||'').indexOf('ar')===0){applyLang('ar');}
+  else if((navigator.language||'').indexOf('ar')===0){applyLang('ar');}
+}catch(e){}
+try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}}catch(e){}
+loadQuestions();
 </script>
 </body>
 </html>
