@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070510">
+<title>مسابقات VELTRIX</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070510;color:#f4f2ff;font-family:Arial,sans-serif}.wrap{width:min(640px,94%);margin:auto;padding:28px 0 48px}.brand{color:#38bdf8;font-size:11px;font-weight:900;letter-spacing:3px;text-align:center}h1{font-size:24px;text-align:center;margin:10px 0 4px}.sub{color:#a7a3c7;font-size:12px;text-align:center;margin-bottom:20px}.card{border:1px solid rgba(139,92,246,.4);background:#0d0a1f;border-radius:18px;padding:20px}.q{font-size:17px;font-weight:700;line-height:1.7;margin-bottom:16px}.opt{display:block;width:100%;text-align:right;background:#14102b;color:#f4f2ff;border:1px solid #2a2350;border-radius:12px;padding:13px 14px;margin:8px 0;font-size:14px;cursor:pointer}.opt:hover{border-color:#8b5cf6}.opt.correct{background:#052e16;border-color:#22c55e;color:#bbf7d0}.opt.wrong{background:#3b0764;border-color:#a855f7;color:#f3e8ff}.explain{color:#a7a3c7;font-size:13px;line-height:1.7;min-height:22px;margin-top:10px}.main{display:block;width:100%;margin-top:16px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);color:#fff;border:0;border-radius:999px;padding:14px;font-size:15px;font-weight:800;cursor:pointer}.prog{color:#a7a3c7;font-size:12px;text-align:center;margin-top:12px}.big{font-size:44px;font-weight:900;text-align:center;background:linear-gradient(135deg,#8b5cf6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.msg{text-align:center;color:#a7a3c7;line-height:1.8}.empty{color:#a7a3c7;text-align:center;padding:24px 0;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">VELTRIX · QUIZ</div>
+<h1>مسابقة VELTRIX</h1>
+<div class="sub">أجب على الأسئلة واجمع النقاط</div>
+<div class="card">
+<div id="box"></div>
+<button id="mainBtn" class="main" style="display:none"></button>
+<div id="prog" class="prog"></div>
+</div>
+</div>
+<script>
+var QS=[];
+QS=(QS||[]).slice();
+for(var i=QS.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=QS[i];QS[i]=QS[j];QS[j]=t;}
+QS=QS.slice(0,10);
+var tg=(window.Telegram&&window.Telegram.WebApp)?window.Telegram.WebApp:null;
+if(tg){try{tg.ready();tg.expand();}catch(e){}}
+var idx=0,score=0,answered=false,done=false;
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function render(){
+var box=document.getElementById("box");var prog=document.getElementById("prog");var btn=document.getElementById("mainBtn");
+if(!QS.length){box.innerHTML="<div class="empty">لا توجد أسئلة بعد. عد لاحقا.</div>";prog.textContent="";btn.style.display="none";return;}
+if(idx>=QS.length){finish();return;}
+var q=QS[idx];answered=false;
+prog.textContent="السؤال "+(idx+1)+" من "+QS.length+" · النقاط: "+score;
+var h="<div class="q">"+esc(q.question)+"</div><div>";
+for(var k=0;k<q.options.length;k++){h+="<button class="opt" data-i=""+k+"">"+esc(q.options[k])+"</button>";}
+h+="</div><div id="explain" class="explain"></div>";
+box.innerHTML=h;btn.style.display="none";btn.onclick=null;
+var opts=box.querySelectorAll(".opt");
+for(var m=0;m<opts.length;m++){opts[m].addEventListener("click",function(){pick(parseInt(this.getAttribute("data-i"),10));});}
+}
+function pick(i){
+if(answered){return;}answered=true;
+var q=QS[idx];var correct=(i===q.answer);if(correct){score++;}
+var box=document.getElementById("box");var opts=box.querySelectorAll(".opt");
+for(var m=0;m<opts.length;m++){var v=parseInt(opts[m].getAttribute("data-i"),10);if(v===q.answer){opts[m].classList.add("correct");}else if(v===i){opts[m].classList.add("wrong");}}
+var ex=document.getElementById("explain");
+var line=correct?"إجابة صحيحة":"إجابة خاطئة. الصحيحة: "+esc(q.options[q.answer]||"");
+if(q.explain){line=line+" — "+esc(q.explain);}
+ex.textContent=line;
+document.getElementById("prog").textContent="السؤال "+(idx+1)+" من "+QS.length+" · النقاط: "+score;
+var btn=document.getElementById("mainBtn");btn.style.display="block";btn.textContent=(idx+1<QS.length)?"السؤال التالي":"عرض النتيجة";
+btn.onclick=function(){idx++;render();};
+}
+function finish(){
+var box=document.getElementById("box");var prog=document.getElementById("prog");var btn=document.getElementById("mainBtn");
+var pct=QS.length?Math.round((score/ QS.length)*100):0;
+box.innerHTML="<div class="big">"+score+" / "+QS.length+"</div><p class="msg">نتيجتك<br>"+pct+"%<br>أرسل النتيجة إلى البوت لحفظها.</p>";
+prog.textContent="";btn.style.display="block";btn.textContent="إرسال النتيجة إلى البوت";
+btn.onclick=function(){
+if(done){return;}done=true;
+var data=JSON.stringify({quiz:"veltrix",score:score,total:QS.length});
+if(tg&&tg.sendData){tg.sendData(data);}else{btn.textContent="افتح التطبيق من تيليجرام لإرسال النتيجة";done=false;}
+};
+}
+render();
+</script>
+</body>
+</html>
