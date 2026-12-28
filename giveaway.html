@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#070510">
+<title>VELTRIX GIVEAWAY MANAGER</title>
+<meta name="description" content="VELTRIX Giveaway Manager — المسابقات والسحوبات والهدايا">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#070510;--card:#100b24;--card2:#171129;--line:#2a2350;--txt:#f4f2ff;--mut:#a7a3c7;--gold:#f5c451;--pur:#8b5cf6;--cyn:#38bdf8;--grn:#22c55e;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif;padding-bottom:78px}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,5,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;gap:10px}
+.logo{font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--gold),var(--pur),var(--cyn));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:17px}
+.tag{margin-inline-start:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+main{width:min(760px,94%);margin:auto;padding:18px 0 30px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--mut);font-size:13px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.stat b{display:block;font-size:21px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.chip{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:13px;white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,var(--pur),var(--cyn));color:#fff;border-color:transparent}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.ccard{cursor:pointer;overflow:hidden;padding:0}
+.cimg{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;background:radial-gradient(circle at 30% 20%,#3b2a7a,#120b2e 70%)}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cbody{padding:14px 16px 16px}
+.badge{display:inline-block;font-size:11px;font-weight:900;border-radius:99px;padding:4px 11px}
+.b-active{background:#0f2b1d;color:#86efac;border:1px solid #22c55e}.b-upcoming{background:#0b2436;color:#7dd3fc;border:1px solid #38bdf8}.b-ended{background:#1c1c26;color:#c4c4d4;border:1px solid #555}.b-stopped{background:#2b0f16;color:#fca5a5;border:1px solid #ef4444}.b-draft{background:#2b2305;color:#fde047;border:1px solid #eab308}
+.ctitle{font-size:18px;font-weight:900;margin:8px 0 4px}.cdesc{color:var(--mut);font-size:13px;line-height:1.7}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+.cd{color:var(--gold);font-weight:900;font-size:14px;margin-top:8px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#d99a26);color:#241a02;border:0;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:900;cursor:pointer;margin:6px 4px 6px 0}
+.btn.pur{background:linear-gradient(135deg,var(--pur),var(--cyn));color:#fff}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.red{background:#2b0f16;color:#fca5a5;border:1px solid #ef4444}
+.btn:disabled{opacity:.5;cursor:default}
+.big{font-size:30px;font-weight:900;color:var(--gold);text-align:center;margin:8px 0}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:800}
+input,select,textarea{width:100%;background:#0b081c;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:11px;font-size:14px;font-family:inherit}
+textarea{min-height:84px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+th{color:var(--gold)}
+.pill{display:inline-block;background:#14102b;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;margin:3px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(10,7,24,.96);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;padding:4px 10px;font-family:inherit}
+nav button.on{color:var(--gold)}
+nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+#loading{position:fixed;inset:0;background:rgba(4,2,10,.75);display:none;align-items:center;justify-content:center;z-index:60;font-weight:900;color:var(--gold)}
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#171129;border:1px solid var(--gold);color:var(--txt);border-radius:14px;padding:12px 18px;font-size:13px;font-weight:800;display:none;z-index:70;max-width:88%;text-align:center;line-height:1.6}
+.steps{display:flex;gap:6px;margin:14px 0}.stp{flex:1;text-align:center;font-size:11px;font-weight:900;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:8px 2px;background:var(--card)}
+.stp.on{background:linear-gradient(135deg,var(--pur),var(--cyn));color:#fff;border-color:transparent}
+.hash{word-break:break-all;font-size:11px;color:var(--cyn);background:#0b081c;border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;line-height:1.8;font-size:14px}
+.task{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#0d0a1f}
+.tsmall{font-size:12px;color:var(--mut)}
+.winrow{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">VELTRIX GIVEAWAY</span><span class="tag">🏆 المسابقات والسحوبات</span></div>
+<main>
+<section id="scr-home">
+<h1>🎁 مسابقات VELTRIX</h1>
+<p class="sub">شارك في المسابقات، نفّذ المهام، اجمع التذاكر، وادعُ أصدقاءك لزيادة فرصك في الفوز.</p>
+<div class="stats" id="statsGrid"></div>
+<div class="chips" id="filterChips">
+<button class="chip on" data-f="all">الكل</button>
+<button class="chip" data-f="active">النشطة</button>
+<button class="chip" data-f="upcoming">القادمة</button>
+<button class="chip" data-f="ended">المنتهية</button>
+</div>
+<div id="contestList"></div>
+</section>
+<section id="scr-contest" style="display:none"><div id="contestDetail"></div></section>
+<section id="scr-me" style="display:none"><h1>👤 حسابي</h1><div id="meBox"></div></section>
+<section id="scr-admin" style="display:none"><h1>⚙️ لوحة الإدارة</h1><div id="adminBox"></div></section>
+<section id="scr-edit" style="display:none">
+<h1 id="wzHead">➕ إنشاء مسابقة</h1>
+<p class="sub">نظام إنشاء من 4 خطوات: الجوائز، المهام، المراجعة والنشر، ثم السحب.</p>
+<div class="steps" id="wzSteps">
+<div class="stp" data-stp="1">1 · الجوائز</div>
+<div class="stp" data-stp="2">2 · المهام</div>
+<div class="stp" data-stp="3">3 · المراجعة والنشر</div>
+<div class="stp" data-stp="4">4 · السحب</div>
+</div>
+<div id="wz1" class="card">
+<label>اسم المسابقة *</label><input id="wzTitle" maxlength="120" placeholder="مثال: سحب 100 TON">
+<label>وصف المسابقة</label><textarea id="wzDesc" maxlength="2000" placeholder="اشرح المسابقة والجوائز وشروطها..."></textarea>
+<label>رابط صورة الغلاف (اختياري)</label><input id="wzImage" maxlength="500" placeholder="https://...">
+<label>قناة النشر (النتائج)</label><input id="wzChannel" maxlength="100" placeholder="@VELTRIXDM">
+<label>الجوائز</label><div id="prizeList"></div>
+<button class="btn ghost" id="addPrizeBtn" type="button">➕ إضافة جائزة</button>
+</div>
+<div id="wz2" class="card" style="display:none">
+<label>المهام</label><div id="taskList"></div>
+<button class="btn ghost" id="addTaskBtn" type="button">➕ إضافة مهمة</button>
+<hr style="border-color:#2a2350;margin:16px 0">
+<label>تذاكر الإحالة: كل إحالة مؤهلة تمنح المُحيل</label><input id="wzRefTickets" type="number" min="0" max="100" value="2">
+<label>سقف الإحالات المؤهلة المحسوبة لكل مشارك</label><input id="wzRefCap" type="number" min="0" max="1000" value="10">
+</div>
+<div id="wz3" class="card" style="display:none">
+<div class="row"><div><label>تاريخ البداية</label><input id="wzStart" type="datetime-local"></div><div><label>تاريخ النهاية</label><input id="wzEnd" type="datetime-local"></div></div>
+<label>معاينة (كما ستظهر للمشاركين)</label><div id="previewBox"></div>
+</div>
+<div id="wz4" class="card" style="display:none"><div id="step4Box"></div></div>
+<div style="margin-top:6px">
+<button class="btn ghost" id="wzPrev" type="button">رجوع</button>
+<button class="btn pur" id="wzNext" type="button">التالي</button>
+<button class="btn ghost" id="wzSave" type="button">💾 حفظ كمسودة</button>
+<button class="btn" id="wzPublish" type="button">🚀 نشر المسابقة</button>
+</div>
+</section>
+</main>
+<nav id="bottomNav">
+<button data-go="home" class="on"><span class="ic">🏠</span>الرئيسية</button>
+<button data-go="me"><span class="ic">👤</span>حسابي</button>
+<button data-go="admin" id="navAdmin" style="display:none"><span class="ic">⚙️</span>الإدارة</button>
+</nav>
+<div id="loading">⏳ جاري التحميل...</div>
+<div id="toast"></div>
+<script>
+var tg=null; try{tg=Telegram.WebApp;}catch(e){}
+var API="https://api.telebotcreator.com/new-webhook?data=gAAAAABrMbNFHm2L2DuximKUPoV8IkVckSFRJ0-n6IM5r93TngABiwfJnRl5fDwDQq78J31SzKzxqDNqPFrFMHA3qU-R5OVQj3yrfKnay0eIXD6UW1nqWhcL-L3ekxnTF3Ct0ZmvxQuBmSPSOvRG8bQmatVOmfPnVcFXcZLK4XJCwVQCIAnuX3PTdJbvUZ0W7totqZWb8BbD";
+var S={ok:false,is_admin:false,me:{},contests:[],my_parts:{},my_wins:[],admin_contests:[],admin_parts:[],admin_users_count:0,admin_draws:[]};
+var curScr="home",curCid="",FILT="all",REF_UID="";
+var wz={id:"",step:1};
+var WZ_P=[],WZ_T=[];
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function hap(k){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred(k||"light");}catch(e){}}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";hap("medium");clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.display="none";},2800);}
+function pad(n){return (n<10?"0":"")+n;}
+function fmtLeft(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000);var d=Math.floor(s/86400);s=s%86400;var h=Math.floor(s/3600);s=s%3600;var m=Math.floor(s/60);var ss=s%60;return d+" يوم · "+pad(h)+":"+pad(m)+":"+pad(ss);}
+function fmtDate(ts){if(!ts)return "-";var d=new Date(ts*1000);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes());}
+function tsToLocal(ts){if(!ts)return "";var d=new Date(ts*1000);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());}
+function localToTs(v){if(!v)return 0;var t=Math.floor(new Date(v).getTime()/1000);return isNaN(t)?0:t;}
+function badge(eff){var map={active:"نشطة",upcoming:"قادمة",ended:"منتهية",stopped:"متوقفة",draft:"مسودة"};return "<span class="badge b-"+eff+"">"+(map[eff]||eff)+"</span>";}
+function findPub(cid){for(var i=0;i<S.contests.length;i++){if(S.contests[i].id===cid)return S.contests[i];}return null;}
+function findRaw(cid){for(var i=0;i<(S.admin_contests||[]).length;i++){if(S.admin_contests[i].id===cid)return S.admin_contests[i];}return null;}
+function countParts(cid){var n=0;for(var i=0;i<(S.admin_parts||[]).length;i++){if(S.admin_parts[i].cid===cid)n++;}return n;}
+function openLink(url){try{if(tg&&tg.openLink){tg.openLink(url);return;}}catch(e){} window.open(url,"_blank");}
+function api(action,payload,cb){
+$("loading").style.display="flex";
+var body={action:action,init_data:(tg?tg.initData:""),payload:payload||{}};
+if(REF_UID&&action==="state")body.payload.ref_uid=REF_UID;
+fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
+$("loading").style.display="none";
+var res=(j&&j.result)?j.result:j;cb(res||{ok:false,error:"bad response"});
+}).catch(function(e){$("loading").style.display="none";toast("خطأ في الشبكة، حاول مرة أخرى");cb({ok:false,error:"network"});});
+}
+function refresh(cb){api("state",{},function(r){if(r&&r.ok){S=r;renderAll();}if(cb)cb(r);});}
+function showScr(name){
+curScr=name;
+var names=["home","contest","me","admin","edit"];
+for(var i=0;i<names.length;i++){$("scr-"+names[i]).style.display=(names[i]===name?"block":"none");}
+var navs=document.querySelectorAll("#bottomNav button");
+for(var j=0;j<navs.length;j++){navs[j].className=(navs[j].getAttribute("data-go")===name?"on":"");}
+try{if(tg&&tg.BackButton){if(name==="home"||name==="me")tg.BackButton.hide();else tg.BackButton.show();if(name!=="contest")tg.MainButton.hide();}}catch(e){}
+window.scrollTo(0,0);
+}
+function backNav(){if(curScr==="edit"&&S.is_admin){showScr("admin");}else{showScr("home");}}
+function renderAll(){
+$("navAdmin").style.display=S.is_admin?"":"none";
+renderHome();renderMe();renderAdmin();
+if(curScr==="contest"&&curCid)renderDetail(curCid);
+if(curScr==="edit")renderStep4();
+}
+function renderHome(){
+var total=0,act=0,up=0,end=0,partsN=0,dist=0;
+for(var i=0;i<S.contests.length;i++){var c=S.contests[i];if(c.status==="draft")continue;total++;partsN=partsN+(c.participants_count||0);if(c.eff_status==="active")act++;if(c.eff_status==="upcoming")up++;if(c.eff_status==="ended")end++;var ws=c.winners||[];for(var j=0;j<ws.length;j++){if(ws[j].approved)dist++;}}
+var st=[[total,"إجمالي المسابقات"],[act,"نشطة الآن"],[partsN,"إجمالي المشاركين"],[dist,"جوائز موزعة"],[up,"قادمة"],[end,"منتهية"]];
+var sh="";for(var k=0;k<st.length;k++){sh+='<div class="stat"><b>'+st[k][0]+'</b><span>'+st[k][1]+"</span></div>";}
+$("statsGrid").innerHTML=sh;
+var html="";var shown=0;
+for(var i2=0;i2<S.contests.length;i2++){var c2=S.contests[i2];if(c2.status==="draft")continue;if(FILT!=="all"&&c2.eff_status!==FILT)continue;shown++;html+=cardHtml(c2);}
+if(!shown)html='<div class="empty">لا توجد مسابقات هنا بعد.<br>ستظهر المسابقات الجديدة تلقائيا.</div>';
+$("contestList").innerHTML=html;
+bindOpen($("contestList"));
+}
+function cardHtml(c){
+var img=c.image?'<img src="'+esc(c.image)+'" alt="" onerror="this.remove()">':'🎁';
+var pz="";var pr=c.prizes||[];for(var i=0;i<pr.length;i++){pz+=(i?" · ":"")+esc(pr[i].name)+" ×"+pr[i].qty;}
+if(!pz)pz="جوائز قيد الإعلان";
+var cd="";
+if(c.eff_status==="upcoming")cd='<div class="cd">⏳ يبدأ بعد: <span data-cd="'+c.start_ts+'" data-done="بدأت الآن">...</span></div>';
+else if(c.eff_status==="active")cd='<div class="cd">⏳ ينتهي بعد: <span data-cd="'+c.end_ts+'" data-done="انتهت المسابقة">...</span></div>';
+else if(c.eff_status==="ended")cd='<div class="cd">انتهت في '+fmtDate(c.end_ts)+"</div>";
+return '<div class="card ccard" data-open="'+c.id+'"><div class="cimg">'+img+'</div><div class="cbody">'+badge(c.eff_status)+'<div class="ctitle">'+esc(c.title)+'</div><div class="cdesc">🏆 '+pz+'</div>'+cd+'<div class="meta"><span>👥 '+(c.participants_count||0)+' مشارك</span><span>🎟️ '+(c.tasks||[]).length+' مهام</span></div><button class="btn pur" type="button">مشاهدة التفاصيل</button></div></div>';
+}
+function bindOpen(box){if(!box)return;var els=box.querySelectorAll("[data-open]");for(var i=0;i<els.length;i++){els[i].addEventListener("click",function(){openContest(this.getAttribute("data-open"));});}}
+function openContest(cid){curCid=cid;showScr("contest");renderDetail(cid);}
+function taskLabel(t){
+var map={join_channel:"الاشتراك في قناة تيليجرام",join_group:"الانضمام إلى مجموعة",visit_link:"زيارة رابط",invite_friends:"دعوة الأصدقاء",quiz_answer:"الإجابة عن سؤال",daily_login:"تسجيل الدخول اليومي"};
+return map[t.type]||t.type;
+}
+function renderDetail(cid){
+var c=findPub(cid);if(!c){$("contestDetail").innerHTML='<div class="empty">المسابقة غير موجودة.</div>';return;}
+var mp=S.my_parts[cid]||null;
+var img=c.image?'<img src="'+esc(c.image)+'" alt="" onerror="this.remove()">':'🎁';
+var html='<div class="card" style="padding:0;overflow:hidden"><div class="cimg">'+img+'</div><div class="cbody">'+badge(c.eff_status)+'<div class="ctitle">'+esc(c.title)+'</div><p class="cdesc">'+esc(c.desc||"")+'</p>';
+if(c.eff_status==="upcoming")html+='<div class="cd">⏳ تبدأ بعد: <span data-cd="'+c.start_ts+'" data-done="بدأت الآن">...</span></div><div class="tsmall">البداية: '+fmtDate(c.start_ts)+"</div>";
+if(c.eff_status==="active")html+='<div class="cd">⏳ باقٍ على النهاية: <span data-cd="'+c.end_ts+'" data-done="انتهت المسابقة">...</span></div><div class="tsmall">ينتهي في: '+fmtDate(c.end_ts)+"</div>";
+if(c.eff_status==="ended")html+='<div class="cd">انتهت في '+fmtDate(c.end_ts)+"</div>";
+html+='<div class="meta"><span>👥 '+(c.participants_count||0)+' مشارك</span></div>';
+html+="<h3>🏆 الجوائز</h3>";
+var pr=c.prizes||[];if(!pr.length)html+='<p class="tsmall">لا توجد جوائز معلنة.</p>';
+for(var i=0;i<pr.length;i++){html+='<div class="winrow">🥇 '+esc(pr[i].name)+' — '+esc(pr[i].place||"")+' ×'+pr[i].qty+' <span class="tsmall">('+(pr[i].method==="code"?"كود رقمي":"تسليم يدوي")+")</span></div>";}
+if(c.channel){var churl=c.channel;if(churl.charAt(0)==="@")churl="https://t.me/"+churl.slice(1);else if(churl.indexOf("t.me/")<0&&churl.indexOf("http")!==0)churl="https://t.me/"+churl;html+='<button class="btn ghost" id="chanBtn" type="button">📢 قناة المسابقة</button>';}
+if(c.eff_status==="active"&&!mp){html+='<button class="btn" id="joinBtn" type="button">🎯 شارك الآن واحصل على تذكرة</button>';}
+if(mp){html+='<div class="card" style="margin:10px 0"><div class="tsmall" style="text-align:center">رصيد تذاكرك في هذه المسابقة</div><div class="big">🎟️ '+mp.tickets+'</div>';
+var tk=c.tasks||[];
+for(var ti=0;ti<tk.length;ti++){var t=tk[ti];var dn=(mp.done&&mp.done[t.id])?mp.done[t.id]:0;var pend=mp.pending&&mp.pending[t.id];
+var stxt=dn>0?("✅ مكتملة ("+dn+"/"+t.max_repeat+")"):(pend?"⏳ بانتظار مراجعة الإدارة":"🔲 لم تُنفذ بعد");
+html+='<div class="task"><b>'+esc(t.title||taskLabel(t))+'</b><div class="tsmall">'+taskLabel(t)+' · 🎟️ +'+t.tickets+' تذكرة · التحقق: '+(t.verify==="manual"?"يدوي":"تلقائي")+' · الحد الأقصى: '+t.max_repeat+' مرة</div><div class="tsmall">الحالة: '+stxt+'</div>';
+if(t.type==="invite_friends")html+='<div class="tsmall">الهدف: '+t.goal+' إحالة مؤهلة</div>';
+if(t.type==="quiz_answer")html+='<input id="ans-'+t.id+'" maxlength="200" placeholder="اكتب إجابتك هنا">';
+if(t.link&&t.type!=="quiz_answer")html+='<button class="btn ghost" data-openlink="'+esc(t.link)+'" type="button">تنفيذ المهمة ↗</button>';
+if(c.eff_status==="active")html+='<button class="btn pur" data-verify="1" data-cid="'+c.id+'" data-tid="'+t.id+'" type="button">تحقق وجمع التذاكر</button>';
+html+="</div>";}
+html+="</div>";}
+var wins=[];var allw=c.winners||[];for(var wi=0;wi<allw.length;wi++){if(S.is_admin||allw[wi].approved)wins.push(allw[wi]);}
+if(wins.length){html+="<h3>🏆 الفائزون</h3>";for(var wj=0;wj<wins.length;wj++){var w=wins[wj];var nm=esc(w.name||"مشارك");if(w.username)nm+=" (@"+esc(w.username)+")";html+='<div class="winrow">'+(wj+1)+'. <b>'+nm+'</b> — '+esc(w.prize)+' <span class="tsmall">'+(w.approved?"✅ معتمد":"⏳ قيد الاعتماد")+"</span></div>";}}
+html+="</div></div>";
+if(S.is_admin){html+='<div class="card" id="drawCard">'+drawPanelHtml(c)+"</div>";}
+$("contestDetail").innerHTML=html;
+var jb=$("joinBtn");if(jb)jb.addEventListener("click",function(){joinContest(cid);});
+var cb=$("chanBtn");if(cb)cb.addEventListener("click",function(){openLink(churl);});
+var ols=$("contestDetail").querySelectorAll("[data-openlink]");for(var oi=0;oi<ols.length;oi++){ols[oi].addEventListener("click",function(){openLink(this.getAttribute("data-openlink"));});}
+bindTaskButtons($("contestDetail"));bindDrawButtons($("contestDetail"));
+try{
+if(tg&&tg.MainButton){
+if(c.eff_status==="active"&&!mp){tg.MainButton.setText("🎯 شارك الآن");tg.MainButton.show();tg.MainButton.onclick=function(){joinContest(cid);};}
+else tg.MainButton.hide();
+}}catch(e){}
+}
+function bindTaskButtons(box){if(!box)return;var els=box.querySelectorAll("[data-verify]");for(var i=0;i<els.length;i++){els[i].addEventListener("click",function(){verifyTask(this.getAttribute("data-cid"),this.getAttribute("data-tid"));});}}
+function joinContest(cid){api("join",{cid: cid},function(r){if(r.ok){toast(r.already?"أنت مشارك بالفعل.":"تم الاشتراك! حصلت على تذكرة البداية 🎟️");refresh();}else toast("خطأ: "+(r.error||"unknown"));});}
+function verifyTask(cid,tid){var el=document.getElementById("ans-"+tid);var ans=el?el.value:"";api("complete_task",{cid: cid,task_id: tid,answer: ans},function(r){if(r.ok){toast(r.pending?"تم إرسال المهمة لمراجعة الإدارة ⏳":("أحسنت! رصيدك الآن "+r.tickets+" تذكرة 🎟️"));refresh();}else toast("خطأ: "+(r.error||"unknown"));});}
+function drawPanelHtml(c){
+var cid=c.id;var html="<h3>🎲 السحب والنتائج (للإدارة)</h3>";
+var myps=[];var allp=S.admin_parts||[];for(var i=0;i<allp.length;i++){if(allp[i].cid===cid)myps.push(allp[i]);}
+html+='<div class="tsmall">المشاركون: '+myps.length+' · المؤهلون (تذاكر>0): '+myps.filter(function(p){return (p.tickets||0)>0;}).length+"</div>";
+html+='<table><tr><th>المستخدم</th><th>التذاكر</th><th>حالة المهام</th></tr>';
+for(var j=0;j<myps.length;j++){var p=myps[j];var pk=p.pending?Object.keys(p.pending):[];html+="<tr><td>"+esc(p.name||p.uid)+'<div class="tsmall">'+esc(p.username?"@"+p.username:p.uid)+"</div></td><td>"+(p.tickets||0)+"</td><td>"+(pk.length?("⏳ "+pk.length+" بانتظار المراجعة"):"✅ لا شيء معلق")+"</td></tr>";}
+html+="</table>";
+var anyPend=false;for(var j2=0;j2<myps.length;j2++){var p2=myps[j2];var pk2=p2.pending?Object.keys(p2.pending):[];for(var k=0;k<pk2.length;k++){anyPend=true;html+='<div class="winrow">📝 '+esc(p2.name||p2.uid)+' — مهمة '+esc(pk2[k])+' <button class="btn pur" data-appr="'+cid+"|"+p2.uid+"|"+pk2[k]+'" type="button">اعتماد المهمة</button></div>';}}
+if(!anyPend)html+='<p class="tsmall">لا توجد مهام بانتظار المراجعة.</p>';
+var di=c.draw_info||{};
+if(di.hash){html+='<div class="tsmall">Seed:</div><div class="hash">'+esc(di.seed||"")+'</div><div class="tsmall">Hash:</div><div class="hash">'+esc(di.hash)+'</div>';}
+var hasW=(c.winners||[]).length>0;
+html+='<label>عدد الفائزين الاحتياطيين</label><input id="res-'+cid+'" type="number" min="0" max="10" value="3">';
+html+='<label><input type="checkbox" id="pub-'+cid+'" checked style="width:auto"> نشر النتائج في القناة عند الاعتماد</label>';
+html+='<button class="btn" data-draw="'+cid+'" type="button">🎲 إجراء السحب العشوائي الموزون</button>';
+if(hasW)html+='<button class="btn pur" data-approvew="'+cid+'" type="button">✅ اعتماد الفائزين وإشعارهم</button>';
+if(hasW){html+="<h4>نتائج السحب</h4>";var ws=c.winners||[];for(var wi=0;wi<ws.length;wi++){html+='<div class="winrow">🏆 '+esc(ws[wi].name||ws[wi].uid)+' — '+esc(ws[wi].prize)+' <span class="tsmall">'+(ws[wi].approved?"✅ معتمد":"قيد الانتظار")+"</span></div>";}var rs=c.reserves||[];for(var ri=0;ri<rs.length;ri++){html+='<div class="winrow">احتياطي: '+esc(rs[ri].name||rs[ri].uid)+"</div>";}}
+return html;
+}
+function bindDrawButtons(box){if(!box)return;
+var ds=box.querySelectorAll("[data-draw]");for(var i=0;i<ds.length;i++){ds[i].addEventListener("click",function(){var cid=this.getAttribute("data-draw");var inp=document.getElementById("res-"+cid);var n=inp?parseInt(inp.value||"0",10):0;doDraw(cid,n);});}
+var aw=box.querySelectorAll("[data-approvew]");for(var a=0;a<aw.length;a++){aw[a].addEventListener("click",function(){var cid=this.getAttribute("data-approvew");var cb=document.getElementById("pub-"+cid);approveWinners(cid,cb?cb.checked:false);});}
+var ap=box.querySelectorAll("[data-appr]");for(var p=0;p<ap.length;p++){ap[p].addEventListener("click",function(){var parts=this.getAttribute("data-appr").split("|");approveTask(parts[0],parts[1],parts[2]);});}
+}
+function doDraw(cid,reserves){api("draw",{cid: cid,reserves: reserves,force: false},function(r){if(r.ok){toast("تم السحب بنجاح 🎲");refresh();}else toast("خطأ: "+(r.error||"unknown"));});}
+function approveWinners(cid,publish){api("approve_winners",{cid: cid,publish: !!publish},function(r){if(r.ok){toast("تم اعتماد الفائزين وإشعارهم ✅");refresh();}else toast("خطأ: "+(r.error||"unknown"));});}
+function approveTask(cid,uid,tid){api("approve_task",{cid: cid,uid: uid,task_id: tid},function(r){if(r.ok){toast("تم اعتماد المهمة ✅");refresh();}else toast("خطأ: "+(r.error||"unknown"));});}
+function renderMe(){
+var me=S.me||{};if(!me.uid){$("meBox").innerHTML='<div class="empty">جارٍ تحميل بياناتك...</div>';return;}
+var link="https://t.me/VELTRIXWebBOT?startapp=ref_"+me.uid;
+var html='<div class="card"><h3>👋 '+esc(me.name||"")+'</h3><div class="stats" style="margin:8px 0">';
+html+='<div class="stat"><b>'+(me.total_tickets||0)+'</b><span>إجمالي التذاكر</span></div>';
+html+='<div class="stat"><b>'+(me.joined_count||0)+'</b><span>مسابقات شاركت بها</span></div>';
+html+='<div class="stat"><b>'+(me.qualified_referrals||0)+'</b><span>إحالات مؤهلة</span></div></div>';
+html+='<label>رابط الإحالة الخاص بك</label><div class="hash">'+esc(link)+'</div><button class="btn pur" id="copyRef" type="button">📋 نسخ رابط الإحالة</button>';
+html+='<p class="tsmall">كل صديق يفتح الرابط ويشارك في مسابقة يمنحك تذاكر إضافية حسب إعدادات المسابقة (مع منع الإحالة الذاتية والتكرار وسقف الإحالات).</p></div>';
+html+='<div class="card"><h3>🎟️ مشاركاتي</h3>';
+var keys=Object.keys(S.my_parts||{});
+if(!keys.length)html+='<p class="tsmall">لم تشارك في أي مسابقة بعد.</p>';
+for(var i=0;i<keys.length;i++){var c=findPub(keys[i]);html+='<div class="winrow">'+esc(c?c.title:keys[i])+' — 🎟️ '+(S.my_parts[keys[i]].tickets||0)+' تذكرة</div>';}
+html+="</div>";
+html+='<div class="card"><h3>👥 إحالاتي</h3>';
+var refs=me.referrals||[];if(!refs.length)html+='<p class="tsmall">لا توجد إحالات بعد. شارك رابطك مع أصدقائك.</p>';
+for(var j=0;j<refs.length;j++){html+='<div class="winrow">👤 '+esc(refs[j].uid)+' — '+(refs[j].qualified?"✅ مؤهلة":"⏳ لم تشارك بعد")+"</div>";}
+html+="</div>";
+html+='<div class="card"><h3>🏆 جوائزي والفوز</h3>';
+var wins=S.my_wins||[];if(!wins.length)html+='<p class="tsmall">لا توجد جوائز بعد. حظا موفقا في المسابقات القادمة!</p>';
+for(var k=0;k<wins.length;k++){html+='<div class="winrow">🎉 '+esc(wins[k].title)+' — <b>'+esc(wins[k].prize)+'</b>'+(wins[k].code?'<div class="hash">كود الاستلام: '+esc(wins[k].code)+"</div>":"")+"</div>";}
+html+="</div>";
+$("meBox").innerHTML=html;
+var cp=$("copyRef");if(cp)cp.addEventListener("click",function(){copyText(link);});
+}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("تم نسخ رابط الإحالة ✅");},function(){toast(t);});return;}}catch(e){} toast(t);}
+function renderAdmin(){
+var box=$("adminBox");if(!box)return;
+if(!S.is_admin){box.innerHTML='<div class="empty">هذه اللوحة خاصة بإدارة VELTRIX فقط.</div>';return;}
+var html='<div class="stats"><div class="stat"><b>'+(S.admin_users_count||0)+'</b><span>مستخدمون</span></div><div class="stat"><b>'+(S.admin_contests||[]).length+'</b><span>كل المسابقات</span></div><div class="stat"><b>'+(S.admin_draws||[]).length+'</b><span>عمليات سحب</span></div></div>';
+html+='<button class="btn" id="newContestBtn" type="button">➕ إنشاء مسابقة جديدة</button>';
+html+='<div class="card"><h3>📋 كل المسابقات</h3>';
+var cs=S.admin_contests||[];
+if(!cs.length)html+='<p class="tsmall">لا توجد مسابقات بعد. أنشئ أول مسابقة.</p>';
+for(var i=0;i<cs.length;i++){var c=cs[i];var pub=findPub(c.id);var eff=pub?pub.eff_status:c.status;
+html+='<div class="winrow">'+badge(eff)+' <b>'+esc(c.title)+'</b> <span class="tsmall">👥 '+countParts(c.id)+' مشارك · '+fmtDate(c.start_ts)+' ← '+fmtDate(c.end_ts)+'</span><div>';
+if(c.status!=="draft")html+='<button class="btn ghost" data-adminopen="'+c.id+'" type="button">معاينة</button>';
+html+='<button class="btn ghost" data-editc="'+c.id+'" type="button">✏️ تعديل</button>';
+if(c.status==="draft"){html+='<button class="btn pur" data-publish="'+c.id+'" type="button">🚀 نشر</button>';html+='<button class="btn red" data-delc="'+c.id+'" type="button">🗑️ حذف المسودة</button>';}
+if(c.status==="active")html+='<button class="btn red" data-stop="'+c.id+'" type="button">⛔ إيقاف</button>';
+if(c.status==="stopped")html+='<button class="btn pur" data-publish="'+c.id+'" type="button">▶️ إعادة النشر</button>';
+html+="</div></div>";}
+html+="</div>";
+box.innerHTML=html;
+var nb=$("newContestBtn");if(nb)nb.addEventListener("click",function(){openEditor("");});
+var ops=box.querySelectorAll("[data-adminopen]");for(var o=0;o<ops.length;o++){ops[o].addEventListener("click",function(){openContest(this.getAttribute("data-adminopen"));});}
+var eds=box.querySelectorAll("[data-editc]");for(var e2=0;e2<eds.length;e2++){eds[e2].addEventListener("click",function(){openEditor(this.getAttribute("data-editc"));});}
+bindAdminStatus(box,"[data-publish]","active");bindAdminStatus(box,"[data-stop]","stopped");
+var dels=box.querySelectorAll("[data-delc]");for(var d=0;d<dels.length;d++){dels[d].addEventListener("click",function(){var cid=this.getAttribute("data-delc");if(confirm("حذف هذه المسودة نهائيا؟")){api("delete_contest",{cid: cid},function(r){if(r.ok){toast("تم حذف المسودة 🗑️");refresh();}else toast("خطأ: "+(r.error||"unknown"));});}});}
+}
+function bindAdminStatus(box,sel,st){var els=box.querySelectorAll(sel);for(var i=0;i<els.length;i++){els[i].addEventListener("click",function(){var cid=this.getAttribute(sel==="[data-publish]"?"data-publish":"data-stop");api("set_status",{cid: cid,status: st},function(r){if(r.ok){toast(st==="active"?"تم نشر المسابقة 🚀":"تم إيقاف المسابقة ⛔");refresh();}else toast("خطأ: "+(r.error||"unknown"));});});}}
+function blankPrize(){return {name:"",qty:1,place:"",method:"manual",code:""};}
+function blankTask(){return {id:"",type:"visit_link",title:"",link:"",tickets:1,verify:"auto",max_repeat:1,goal:1,answer_text:""};}
+function openEditor(cid){
+wz.id=cid||"";wz.step=1;
+var c=cid?findRaw(cid):null;
+$("wzHead").textContent=c?"✏️ تعديل مسابقة":"➕ إنشاء مسابقة";
+var now=Math.floor(Date.now()/1000);
+if(!c)c={title:"",desc:"",image:"",channel:"@VELTRIXDM",ref_tickets:2,ref_cap:10,start_ts:now+3600,end_ts:now+7*86400,prizes:[blankPrize()],tasks:[blankTask()]};
+$("wzTitle").value=c.title||"";$("wzDesc").value=c.desc||"";$("wzImage").value=c.image||"";$("wzChannel").value=c.channel||"@VELTRIXDM";
+$("wzRefTickets").value=(c.ref_tickets!=null?c.ref_tickets:2);$("wzRefCap").value=(c.ref_cap!=null?c.ref_cap:10);
+$("wzStart").value=tsToLocal(c.start_ts||(now+3600));$("wzEnd").value=tsToLocal(c.end_ts||(now+7*86400));
+WZ_P=[];var pr=c.prizes||[];for(var i=0;i<pr.length;i++)WZ_P.push({name:pr[i].name||"",qty:pr[i].qty||1,place:pr[i].place||"",method:pr[i].method||"manual",code:pr[i].code||""});
+if(!WZ_P.length)WZ_P.push(blankPrize());
+WZ_T=[];var tk=c.tasks||[];for(var j=0;j<tk.length;j++)WZ_T.push({id:tk[j].id||"",type:tk[j].type||"visit_link",title:tk[j].title||"",link:tk[j].link||"",tickets:tk[j].tickets||0,verify:tk[j].verify||"auto",max_repeat:tk[j].max_repeat||1,goal:tk[j].goal||1,answer_text:tk[j].answer_text||""});
+if(!WZ_T.length)WZ_T.push(blankTask());
+renderPrizeRows();renderTaskRows();gotoStep(1);showScr("edit");
+}
+function optsHtml(list,sel){var h="";for(var i=0;i<list.length;i++){h+='<option value="'+list[i][0]+'"'+(sel===list[i][0]?" selected":"")+">"+list[i][1]+"</option>";}return h;}
+function renderPrizeRows(){
+var types=[["manual","تسليم يدوي"],["code","كود رقمي"]];
+var html="";
+for(var i=0;i<WZ_P.length;i++){var p=WZ_P[i];
+html+='<div class="pz-row task"><label>اسم الجائزة</label><input class="pz-name" maxlength="120" value="'+esc(p.name)+'">';
+html+='<div class="row"><div><label>الكمية</label><input class="pz-qty" type="number" min="1" value="'+p.qty+'"></div><div><label>المركز</label><input class="pz-place" maxlength="40" value="'+esc(p.place)+'" placeholder="المركز الأول"></div></div>';
+html+='<div class="row"><div><label>طريقة التسليم</label><select class="pz-method">'+optsHtml(types,p.method)+'</select></div><div><label>الكود (إن كان رقميا)</label><input class="pz-code" maxlength="100" value="'+esc(p.code||"")+'"></div></div>';
+html+='<button class="btn red" data-pzdel="'+i+'" type="button">حذف الجائزة</button></div>';}
+$("prizeList").innerHTML=html;
+var ds=$("prizeList").querySelectorAll("[data-pzdel]");for(var d=0;d<ds.length;d++){ds[d].addEventListener("click",function(){WZ_P=getPrizeVals();WZ_P.splice(parseInt(this.getAttribute("data-pzdel"),10),1);if(!WZ_P.length)WZ_P.push(blankPrize());renderPrizeRows();});}
+}
+function renderTaskRows(){
+var types=[["join_channel","الاشتراك في قناة تيليجرام"],["join_group","الانضمام إلى مجموعة"],["visit_link","زيارة رابط"],["invite_friends","دعوة الأصدقاء"],["quiz_answer","الإجابة عن سؤال"],["daily_login","تسجيل الدخول اليومي"]];
+var vers=[["auto","تلقائي"],["manual","مراجعة يدوية"]];
+var html="";
+for(var i=0;i<WZ_T.length;i++){var t=WZ_T[i];
+html+='<div class="tk-row task" data-tid="'+esc(t.id||"")+'">';
+html+='<label>نوع المهمة</label><select class="tk-type">'+optsHtml(types,t.type)+"</select>";
+html+='<label>اسم المهمة</label><input class="tk-title" maxlength="120" value="'+esc(t.title)+'">';
+html+='<label>رابط المهمة (قناة/مجموعة/رابط)</label><input class="tk-link" maxlength="300" value="'+esc(t.link||"")+'" placeholder="@channel أو https://t.me/...">';
+html+='<div class="row"><div><label>التذاكر</label><input class="tk-tickets" type="number" min="0" value="'+t.tickets+'"></div><div><label>الحد الأقصى للتكرار</label><input class="tk-max" type="number" min="1" value="'+t.max_repeat+'"></div></div>';
+html+='<div class="row"><div><label>طريقة التحقق</label><select class="tk-verify">'+optsHtml(vers,t.verify)+'</select></div><div><label>هدف الإحالات (لدعوة الأصدقاء)</label><input class="tk-goal" type="number" min="1" value="'+t.goal+'"></div></div>';
+html+='<label>الإجابة الصحيحة (فقط لمهمة السؤال)</label><input class="tk-answer" maxlength="200" value="'+esc(t.answer_text||"")+'">';
+html+='<button class="btn red" data-tkdel="'+i+'" type="button">حذف المهمة</button></div>';}
+$("taskList").innerHTML=html;
+var ds=$("taskList").querySelectorAll("[data-tkdel]");for(var d=0;d<ds.length;d++){ds[d].addEventListener("click",function(){WZ_T=getTaskVals();WZ_T.splice(parseInt(this.getAttribute("data-tkdel"),10),1);if(!WZ_T.length)WZ_T.push(blankTask());renderTaskRows();});}
+}
+function getPrizeVals(){var out=[];var rows=document.querySelectorAll(".pz-row");for(var i=0;i<rows.length;i++){var r=rows[i];out.push({name:r.querySelector(".pz-name").value,qty:parseInt(r.querySelector(".pz-qty").value||"1",10)||1,place:r.querySelector(".pz-place").value,method:r.querySelector(".pz-method").value,code:r.querySelector(".pz-code").value});}return out;}
+function getTaskVals(){var out=[];var rows=document.querySelectorAll(".tk-row");for(var i=0;i<rows.length;i++){var r=rows[i];out.push({id:r.getAttribute("data-tid")||"",type:r.querySelector(".tk-type").value,title:r.querySelector(".tk-title").value,link:r.querySelector(".tk-link").value,tickets:parseInt(r.querySelector(".tk-tickets").value||"0",10)||0,verify:r.querySelector(".tk-verify").value,max_repeat:parseInt(r.querySelector(".tk-max").value||"1",10)||1,goal:parseInt(r.querySelector(".tk-goal").value||"1",10)||1,answer_text:r.querySelector(".tk-answer").value});}return out;}
+function collectContest(){
+WZ_P=getPrizeVals();WZ_T=getTaskVals();
+var prizes=[];for(var i=0;i<WZ_P.length;i++){if(WZ_P[i].name&&WZ_P[i].name.trim())prizes.push(WZ_P[i]);}
+var tasks=[];for(var j=0;j<WZ_T.length;j++){var t=WZ_T[j];if(t.title&&t.title.trim()){if(!t.id)t.id="t"+Date.now()+j;tasks.push(t);}}
+return {id:wz.id,title:$("wzTitle").value.trim(),desc:$("wzDesc").value,image:$("wzImage").value.trim(),channel:$("wzChannel").value.trim(),start_ts:localToTs($("wzStart").value),end_ts:localToTs($("wzEnd").value),ref_tickets:parseInt($("wzRefTickets").value||"0",10)||0,ref_cap:parseInt($("wzRefCap").value||"0",10)||0,prizes:prizes,tasks:tasks};
+}
+function gotoStep(n){wz.step=n;for(var i=1;i<=4;i++){$("wz"+i).style.display=(i===n?"block":"none");}
+var stps=document.querySelectorAll(".stp");for(var j=0;j<stps.length;j++){stps[j].className="stp"+(parseInt(stps[j].getAttribute("data-stp"),10)===n?" on":"");}
+$("wzPrev").style.display=n>1?"":"none";
+$("wzNext").style.display=n<4?"":"none";
+if(n===3)renderPreview();
+if(n===4)renderStep4();
+}
+function renderPreview(){
+var c=collectContest();
+var html='<div class="card" style="margin:0"><div class="ctitle">'+esc(c.title||"بدون عنوان")+'</div><p class="cdesc">'+esc(c.desc||"")+'</p><div class="tsmall">من '+fmtDate(c.start_ts)+' إلى '+fmtDate(c.end_ts)+'</div><h4>🏆 الجوائز</h4>';
+for(var i=0;i<c.prizes.length;i++)html+='<div class="winrow">'+esc(c.prizes[i].name)+' ×'+c.prizes[i].qty+"</div>";
+html+="<h4>📝 المهام</h4>";for(var j=0;j<c.tasks.length;j++)html+='<div class="winrow">'+esc(c.tasks[j].title)+' — 🎟️ +'+c.tasks[j].tickets+"</div>";
+html+='<p class="tsmall">قناة النشر: '+esc(c.channel||"-")+' · تذاكر الإحالة: '+c.ref_tickets+' (سقف '+c.ref_cap+")</p></div>";
+$("previewBox").innerHTML=html;
+}
+function renderStep4(){
+var box=$("step4Box");if(!box)return;
+if(!wz.id){box.innerHTML='<p class="tsmall">احفظ المسابقة كمسودة أولا ثم انشرها. ستظهر هنا أدوات السحب بعد انتهاء المسابقة (جدول المشاركين، التذاكر، السحب الموزون، Seed وHash، الاعتماد والنشر).</p>';return;}
+var raw=findRaw(wz.id);var pub=findPub(wz.id);var c=pub||raw;
+if(!c){box.innerHTML='<p class="tsmall">احفظ المسابقة أولا.</p>';return;}
+if(raw&&raw.status==="draft"){box.innerHTML='<p class="tsmall">هذه المسابقة ما زالت مسودة. انشرها من الخطوة 3 حتى تظهر أدوات السحب بعد انتهائها.</p>';return;}
+box.innerHTML=drawPanelHtml(c);bindDrawButtons(box);
+}
+function saveWizard(publish){
+var c=collectContest();
+if(c.title.length<3){toast("اسم المسابقة يجب أن يكون 3 أحرف على الأقل.");gotoStep(1);return;}
+if(publish){if(!c.prizes.length){toast("أضف جائزة واحدة على الأقل قبل النشر.");gotoStep(1);return;}if(!c.tasks.length){toast("أضف مهمة واحدة على الأقل قبل النشر.");gotoStep(2);return;}if(!c.start_ts||!c.end_ts||c.end_ts<=c.start_ts){toast("تاريخ النهاية يجب أن يكون بعد البداية.");gotoStep(3);return;}}
+var _pl={};_pl.contest=c;api("save_contest",_pl,function(r){
+if(!r.ok){toast("خطأ في الحفظ: "+(r.error||"unknown"));return;}
+wz.id=r.id;
+if(publish){api("set_status",{cid: r.id,status:"active"},function(r2){if(r2.ok){toast("تم نشر المسابقة بنجاح 🚀");refresh(function(){showScr("admin");});}else toast("حُفظت لكن النشر فشل: "+(r2.error||"unknown"));});}
+else{toast("تم حفظ المسودة ✅");refresh(function(){if(wz.step===4)renderStep4();});}
+});
+}
+function tick(){
+var els=document.querySelectorAll("[data-cd]");
+var now=Date.now();
+for(var i=0;i<els.length;i++){var ts=parseInt(els[i].getAttribute("data-cd")||"0",10);var diff=ts*1000-now;els[i].textContent=diff>0?fmtLeft(diff):(els[i].getAttribute("data-done")||"انتهى");}
+}
+function applyTheme(){try{if(tg&&tg.themeParams){var p=tg.themeParams;var m={bg_color:"--bg",secondary_bg_color:"--card",text_color:"--txt",hint_color:"--mut",link_color:"--cyn",button_color:"--pur"};for(var k in m){if(p[k])document.documentElement.style.setProperty(m[k],p[k]);}}}catch(e){}}
+function init(){
+try{if(tg){tg.ready();tg.expand();}}catch(e){}
+applyTheme();
+try{if(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param){var sp=String(tg.initDataUnsafe.start_param);if(sp.indexOf("ref_")===0)REF_UID=sp.slice(4);}}catch(e){}
+try{if(tg&&tg.BackButton)tg.BackButton.onClick(function(){backNav();});}catch(e){}
+var navs=document.querySelectorAll("#bottomNav button");
+for(var i=0;i<navs.length;i++){navs[i].addEventListener("click",function(){var go=this.getAttribute("data-go");hap("light");if(go==="contest")return;showScr(go);if(go==="home")renderHome();if(go==="me")renderMe();if(go==="admin")renderAdmin();});}
+var chips=document.querySelectorAll(".chip");
+for(var c2=0;c2<chips.length;c2++){chips[c2].addEventListener("click",function(){FILT=this.getAttribute("data-f");var cs=document.querySelectorAll(".chip");for(var x=0;x<cs.length;x++)cs[x].className="chip"+(cs[x].getAttribute("data-f")===FILT?" on":"");renderHome();});}
+$("addPrizeBtn").addEventListener("click",function(){WZ_P=getPrizeVals();WZ_P.push(blankPrize());renderPrizeRows();});
+$("addTaskBtn").addEventListener("click",function(){WZ_T=getTaskVals();WZ_T.push(blankTask());renderTaskRows();});
+$("wzPrev").addEventListener("click",function(){if(wz.step>1)gotoStep(wz.step-1);});
+$("wzNext").addEventListener("click",function(){if(wz.step===1){WZ_P=getPrizeVals();}if(wz.step===2){WZ_T=getTaskVals();}if(wz.step<4)gotoStep(wz.step+1);});
+$("wzSave").addEventListener("click",function(){saveWizard(false);});
+$("wzPublish").addEventListener("click",function(){saveWizard(true);});
+setInterval(tick,1000);
+if(!tg||!tg.initData){$("loading").style.display="none";toast("افتح هذا التطبيق من زر البوت داخل تيليجرام.");renderHome();renderMe();return;}
+refresh(function(r){if(r&&!r.ok)toast("تعذر تحميل البيانات: "+(r.error||"unknown"));showScr("home");tick();});
+}
+init();
+</script>
+</body>
+</html>
